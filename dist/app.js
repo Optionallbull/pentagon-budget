@@ -15,6 +15,7 @@
     filterCluster: "all",
     filterTier: "all",
     filterPillar: "all",
+    isolateLinks: false,
     searchQuery: "",
     selectedId: "hsg-upzone-transit"
   };
@@ -39,7 +40,9 @@
     overrunsStats: document.getElementById("ironLawStats"),
     whyOverrunsGrid: document.getElementById("whyOverrunsGrid"),
     successCasesGrid: document.getElementById("successCasesGrid"),
-    limitsGrid: document.getElementById("whyNotEveryGrid")
+    limitsGrid: document.getElementById("whyNotEveryGrid"),
+    stageHint: document.getElementById("stageHint"),
+    isolateBtn: document.getElementById("isolateLinksBtn")
   };
 
   // ---------------- Fiscal, GDP & 5-Pillar Well-Being Math ----------------
@@ -211,10 +214,25 @@
       });
     });
 
+    const q = state.searchQuery.trim().toLowerCase();
+    const visibleCount = DATA.policies.filter((p) => {
+      if (state.filterCluster !== "all" && p.cluster !== state.filterCluster) return false;
+      if (state.filterTier !== "all" && String(p.tier) !== String(state.filterTier)) return false;
+      if (state.filterPillar !== "all" && !(p.wellbeing || []).includes(state.filterPillar)) return false;
+      if (q && !(p.title + " " + p.mechanism + " " + p.sources + " " + p.code).toLowerCase().includes(q)) return false;
+      return true;
+    }).length;
+
+    if (el.stageHint) {
+      el.stageHint.textContent = `Showing ${visibleCount} / ${DATA.policies.length} policies · Drag to orbit · Click any node`;
+    }
+
     space.setState({
       activeIds: state.activeIds,
       filterCluster: state.filterCluster,
       filterTier: state.filterTier,
+      filterPillar: state.filterPillar,
+      isolateLinks: state.isolateLinks,
       searchQuery: state.searchQuery,
       selectedId: state.selectedId,
       savedBillions: sim.totalReductionB,
@@ -545,6 +563,14 @@
     });
   });
 
+  if (el.isolateBtn) {
+    el.isolateBtn.addEventListener("click", () => {
+      state.isolateLinks = !state.isolateLinks;
+      el.isolateBtn.style.background = state.isolateLinks ? "#eef2f6" : "";
+      el.isolateBtn.style.color = state.isolateLinks ? "#06090f" : "";
+      updateTelemetry();
+    });
+  }
   document.getElementById("zoomInBtn").addEventListener("click", () => space.zoomBy(0.22));
   document.getElementById("zoomOutBtn").addEventListener("click", () => space.zoomBy(-0.22));
   document.getElementById("resetCamBtn").addEventListener("click", () => space.resetView());

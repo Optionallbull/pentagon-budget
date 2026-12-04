@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=60b" />
 </head>
 <body>
   <!-- Sticky Telemetry Header -->
@@ -35,11 +35,11 @@
       <div class="deficit-meter" aria-live="polite">
         <div class="meter-stat">
           <span class="meter-label">Simulated Deficit</span>
-          <span class="meter-value is-target" id="deficitPctVal">2.90% GDP</span>
+          <span class="meter-value is-target" id="deficitPctVal">2.44% GDP</span>
         </div>
         <div class="meter-bar-wrap">
           <div class="meter-track">
-            <div class="meter-fill is-target" id="meterFill" style="width: 36%"></div>
+            <div class="meter-fill is-target" id="meterFill" style="width: 31%"></div>
             <div class="meter-target-tick" title="4.0% GDP Target"></div>
           </div>
           <div class="meter-scale">
@@ -50,7 +50,7 @@
         </div>
         <div class="meter-stat">
           <span class="meter-label" id="meterStatus">Target met</span>
-          <span class="meter-value" id="deficitDollarVal">$0.98T</span>
+          <span class="meter-value" id="deficitDollarVal">$0.82T</span>
         </div>
       </div>
     </div>
@@ -90,6 +90,7 @@
             </div>
 
             <div class="zoom-controls" aria-label="Camera controls">
+              <button class="zoom-btn" id="isolateLinksBtn" title="Dim unrelated nodes when inspecting one policy" style="padding:0 8px;font-size:0.7rem">Isolate Links</button>
               <button class="zoom-btn" id="zoomInBtn" title="Zoom in">+</button>
               <button class="zoom-btn" id="zoomOutBtn" title="Zoom out">−</button>
               <button class="zoom-btn" id="resetCamBtn" title="Reset orbit">↻</button>
@@ -121,7 +122,7 @@
                 <span class="legend-dot" style="background: var(--c-fiscal)"></span>Fiscal &amp; Tax Base
               </span>
             </div>
-            <div class="stage-hint">Drag to orbit · Click any node to inspect</div>
+            <div class="stage-hint" id="stageHint">Showing 60 / 60 policies · Drag to orbit · Click any node</div>
           </div>
 
           <div class="canvas-tooltip" id="canvasTooltip" role="tooltip"></div>
@@ -135,7 +136,7 @@
         <div class="scenario-kpis">
           <div class="kpi-inline">
             <span>Direct Fiscal Impact</span>
-            <strong id="kpiDirect">-$795B/yr</strong>
+            <strong id="kpiDirect">-$846B/yr</strong>
           </div>
           <div class="kpi-inline">
             <span>10-Yr Pro-Growth GDP Lift</span>
@@ -250,8 +251,8 @@
     </p>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="space3d.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=60b"></script>
+  <script src="space3d.js?v=60b"></script>
+  <script src="app.js?v=60b"></script>
 </body>
 </html>

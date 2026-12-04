@@ -14,17 +14,19 @@ class PolicySpace3D {
     this.activeIds = new Set();
     this.filterCluster = "all";
     this.filterTier = "all";
+    this.filterPillar = "all";
+    this.isolateLinks = false;
     this.searchQuery = "";
     this.selectedId = null;
     this.hoveredId = null;
 
-    // Camera & Orbit
+    // Camera & Orbit (framed comfortably for all 7 clusters / 60 nodes)
     this.rotY = 0.42;
-    this.rotX = 0.24;
+    this.rotX = 0.22;
     this.targetRotY = 0.42;
-    this.targetRotX = 0.24;
-    this.zoom = 1.05;
-    this.targetZoom = 1.05;
+    this.targetRotX = 0.22;
+    this.zoom = 0.96;
+    this.targetZoom = 0.96;
     this.autoRotate = true;
     this.isDragging = false;
     this.dragMoved = false;
@@ -59,7 +61,7 @@ class PolicySpace3D {
 
   _initStars() {
     for (let i = 0; i < 160; i++) {
-      const r = 4.2 + this._seededRand(i + 1) * 4.5;
+      const r = 4.6 + this._seededRand(i + 1) * 4.5;
       const theta = this._seededRand(i + 201) * Math.PI * 2;
       const phi = Math.acos(2 * this._seededRand(i + 401) - 1);
       this.stars.push({
@@ -67,7 +69,7 @@ class PolicySpace3D {
         y: r * Math.sin(phi) * Math.sin(theta),
         z: r * Math.cos(phi),
         size: 0.6 + this._seededRand(i + 601) * 1.1,
-        alpha: 0.12 + this._seededRand(i + 801) * 0.28
+        alpha: 0.12 + this._seededRand(i + 801) * 0.26
       });
     }
   }
@@ -91,24 +93,24 @@ class PolicySpace3D {
       const yOff = 1 - (localIdx / Math.max(n - 1, 1)) * 2;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - yOff * yOff));
       const theta = golden * localIdx + idx * 0.35;
-      const spread = 0.52 + (p.tier - 1) * 0.14;
+      const spread = 0.50 + (p.tier - 1) * 0.13;
 
       const psPos = {
-        x: cl.center[0] + Math.cos(theta) * radiusAtY * spread,
-        y: cl.center[1] + yOff * 0.52,
-        z: cl.center[2] + Math.sin(theta) * radiusAtY * spread
+        x: cl.center[0] * 0.92 + Math.cos(theta) * radiusAtY * spread,
+        y: cl.center[1] * 0.92 + yOff * 0.48,
+        z: cl.center[2] * 0.92 + Math.sin(theta) * radiusAtY * spread
       };
 
       // Tier Strata 3D position: 3 crisp horizontal architectural planes across all 7 clusters
-      const tierY = p.tier === 1 ? 1.18 : p.tier === 2 ? 0.0 : -1.18;
+      const tierY = p.tier === 1 ? 1.15 : p.tier === 2 ? 0.0 : -1.15;
       const clusterIdx = clusterKeys.indexOf(p.cluster);
       const clusterAngleOffset = (clusterIdx / clusterKeys.length) * Math.PI * 2 - Math.PI;
       const tierSiblings = policies.filter((q) => q.tier === p.tier && q.cluster === p.cluster);
       const tIdx = tierSiblings.indexOf(p);
       const tCount = tierSiblings.length;
-      const arcSpan = (Math.PI * 2) / clusterKeys.length * 0.78;
+      const arcSpan = ((Math.PI * 2) / clusterKeys.length) * 0.78;
       const angle = clusterAngleOffset + ((tIdx + 0.5) / Math.max(tCount, 1) - 0.5) * arcSpan;
-      const ringR = 1.48 + (tIdx % 2) * 0.56;
+      const ringR = 1.42 + (tIdx % 2) * 0.52;
 
       const tierPos = {
         x: Math.cos(angle) * ringR,
@@ -118,7 +120,7 @@ class PolicySpace3D {
 
       // Visual node weight based on combined fiscal + GDP leverage
       const leverage = Math.abs(p.annualFiscalB) + p.gdpBoostPct * 95;
-      const baseRadius = 4.8 + Math.min(10, Math.sqrt(Math.max(leverage, 8)) * 0.66);
+      const baseRadius = 5.0 + Math.min(9.5, Math.sqrt(Math.max(leverage, 8)) * 0.64);
 
       const node = {
         policy: p,
@@ -191,26 +193,28 @@ class PolicySpace3D {
         n.ty = n.psPos.y;
         n.tz = n.psPos.z;
       });
-      this.targetRotX = 0.24;
-      this.targetZoom = 1.05;
+      this.targetRotX = 0.22;
+      this.targetZoom = 0.96;
     } else if (mode === "tiers3D") {
       this.nodes.forEach((n) => {
         n.tx = n.tierPos.x;
         n.ty = n.tierPos.y;
         n.tz = n.tierPos.z;
       });
-      this.targetRotX = 0.36;
-      this.targetZoom = 1.0;
+      this.targetRotX = 0.34;
+      this.targetZoom = 0.95;
     } else if (mode === "globe3D") {
       this.targetRotX = 0.22;
-      this.targetZoom = 1.02;
+      this.targetZoom = 1.05;
     }
   }
 
-  setState({ activeIds, filterCluster, filterTier, searchQuery, selectedId, savedBillions, deficitPct }) {
+  setState({ activeIds, filterCluster, filterTier, filterPillar, isolateLinks, searchQuery, selectedId, savedBillions, deficitPct }) {
     if (activeIds) this.activeIds = new Set(activeIds);
     if (filterCluster !== undefined) this.filterCluster = filterCluster;
     if (filterTier !== undefined) this.filterTier = filterTier;
+    if (filterPillar !== undefined) this.filterPillar = filterPillar;
+    if (isolateLinks !== undefined) this.isolateLinks = isolateLinks;
     if (searchQuery !== undefined) this.searchQuery = searchQuery.trim().toLowerCase();
     if (selectedId !== undefined) this.selectedId = selectedId;
     if (savedBillions !== undefined) this.savedBillions = savedBillions;
@@ -226,20 +230,19 @@ class PolicySpace3D {
       if (this.callbacks.onModeChange) this.callbacks.onModeChange("productspace3D");
     }
     this.autoRotate = false;
-    // Rotate camera smoothly so selected node faces viewer
     this.targetRotY = -Math.atan2(node.tx, node.tz);
-    this.targetRotX = Math.max(-0.65, Math.min(0.65, node.ty * 0.26));
-    this.targetZoom = Math.max(this.targetZoom, 1.18);
+    this.targetRotX = Math.max(-0.65, Math.min(0.65, node.ty * 0.25));
+    this.targetZoom = Math.max(this.targetZoom, 1.12);
   }
 
   zoomBy(delta) {
-    this.targetZoom = Math.max(0.65, Math.min(2.1, this.targetZoom + delta));
+    this.targetZoom = Math.max(0.6, Math.min(2.1, this.targetZoom + delta));
   }
 
   resetView() {
     this.targetRotY = 0.42;
-    this.targetRotX = this.mode === "tiers3D" ? 0.36 : 0.24;
-    this.targetZoom = 1.05;
+    this.targetRotX = this.mode === "tiers3D" ? 0.34 : 0.22;
+    this.targetZoom = 0.96;
     this.autoRotate = true;
   }
 
@@ -256,6 +259,7 @@ class PolicySpace3D {
   _matchesFilter(policy) {
     if (this.filterCluster !== "all" && policy.cluster !== this.filterCluster) return false;
     if (this.filterTier !== "all" && String(policy.tier) !== String(this.filterTier)) return false;
+    if (this.filterPillar !== "all" && !(policy.wellbeing || []).includes(this.filterPillar)) return false;
     if (this.searchQuery) {
       const hay = (policy.title + " " + policy.mechanism + " " + policy.sources + " " + policy.code).toLowerCase();
       if (!hay.includes(this.searchQuery)) return false;
@@ -275,14 +279,15 @@ class PolicySpace3D {
     const y2 = y * cosX - z1 * sinX;
     const z2 = y * sinX + z1 * cosX;
 
-    const camDist = 6.2 / this.zoom;
+    // Pull camera back so all 7 clusters / 60 nodes fit cleanly inside the viewport
+    const camDist = 7.4 / this.zoom;
     const depth = camDist - z2;
-    const fov = Math.min(this.width, this.height) * 0.92;
+    const fov = Math.min(this.width, this.height) * 0.96;
     const scale = fov / Math.max(0.8, depth);
 
     return {
       sx: this.width * 0.5 + x1 * scale,
-      sy: this.height * 0.52 - y2 * scale,
+      sy: this.height * 0.50 - y2 * scale,
       scale,
       z: z2,
       visible: depth > 0.6
@@ -388,13 +393,12 @@ class PolicySpace3D {
   }
 
   _hitTest(mx, my) {
-    // Test front-to-back
     for (let i = this.projectedNodes.length - 1; i >= 0; i--) {
       const item = this.projectedNodes[i];
       if (!item.visible) continue;
       const dx = mx - item.sx;
       const dy = my - item.sy;
-      const hitR = Math.max(14, item.radius + 6);
+      const hitR = Math.max(13, item.radius + 5);
       if (dx * dx + dy * dy <= hitR * hitR) return item.node;
     }
     return null;
@@ -439,13 +443,13 @@ class PolicySpace3D {
         if (i === 0) ctx.moveTo(p.sx, p.sy);
         else ctx.lineTo(p.sx, p.sy);
       }
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
       const lblP = this._project(-2.15, t.y, 0);
       ctx.font = "600 10px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "rgba(186, 200, 218, 0.55)";
+      ctx.fillStyle = "rgba(186, 200, 218, 0.6)";
       ctx.textAlign = "left";
       ctx.fillText(t.label, lblP.sx, lblP.sy - 6);
     });
@@ -454,7 +458,6 @@ class PolicySpace3D {
   _drawPolicySpace() {
     const ctx = this.ctx;
 
-    // Smoothly interpolate node positions toward target mode coordinates
     this.nodes.forEach((n) => {
       n.x += (n.tx - n.x) * 0.085;
       n.y += (n.ty - n.y) * 0.085;
@@ -464,25 +467,24 @@ class PolicySpace3D {
     if (this.mode === "tiers3D") {
       this._drawTierPlanes();
     } else {
-      // Subtle cluster halo labels in Product Space 3D
       Object.values(this.data.clusters).forEach((cl) => {
         if (this.filterCluster !== "all" && this.filterCluster !== cl.id) return;
-        const p = this._project(cl.center[0], cl.center[1] + 0.92, cl.center[2]);
+        const p = this._project(cl.center[0] * 0.92, cl.center[1] * 0.92 + 0.72, cl.center[2] * 0.92);
         if (!p.visible) return;
-        ctx.font = "600 11px 'JetBrains Mono', monospace";
-        ctx.fillStyle = this._hexToRgba(cl.color, 0.65);
+        ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+        ctx.fillStyle = this._hexToRgba(cl.color, 0.82);
         ctx.textAlign = "center";
         ctx.fillText(cl.short.toUpperCase(), p.sx, p.sy);
       });
     }
 
-    // Project all nodes
+    // Project all 60 nodes
     const projMap = new Map();
     const projected = [];
     this.nodes.forEach((n) => {
       const p = this._project(n.x, n.y, n.z);
-      const depthNorm = Math.max(0.25, Math.min(1.25, (p.z + 3.2) / 5.4));
-      const radius = n.baseRadius * (0.62 + depthNorm * 0.52) * Math.pow(this.zoom, 0.45);
+      const depthNorm = Math.max(0.35, Math.min(1.25, (p.z + 3.2) / 5.4));
+      const radius = n.baseRadius * (0.62 + depthNorm * 0.48) * Math.pow(this.zoom, 0.42);
       const item = {
         node: n,
         sx: p.sx,
@@ -500,43 +502,47 @@ class PolicySpace3D {
       projMap.set(n.policy.id, item);
     });
 
-    // Determine neighbor highlight set if hovering or selecting a node
-    const focusId = this.hoveredId || this.selectedId;
+    // ONLY isolate/dim non-neighbors when actively hovering OR when user explicitly turns on Isolate Links!
+    // Otherwise ALL 60 nodes shine brightly so the entire Product Space constellation is immediately visible.
+    const isolateId = this.hoveredId || (this.isolateLinks ? this.selectedId : null);
     const neighborIds = new Set();
-    if (focusId) {
-      neighborIds.add(focusId);
+    if (isolateId) {
+      neighborIds.add(isolateId);
       this.data.edges.forEach(([a, b]) => {
-        if (a === focusId) neighborIds.add(b);
-        if (b === focusId) neighborIds.add(a);
+        if (a === isolateId) neighborIds.add(b);
+        if (b === isolateId) neighborIds.add(a);
       });
     }
 
-    // Draw causal filament edges first
+    // Also highlight edges touching the currently selected node without dimming the rest of the galaxy
+    const highlightEdgeId = this.hoveredId || this.selectedId;
+
+    // Draw causal filament edges
     this.data.edges.forEach(([idA, idB], edgeIdx) => {
       const a = projMap.get(idA);
       const b = projMap.get(idB);
       if (!a || !b || !a.visible || !b.visible) return;
 
       const bothMatch = a.matches && b.matches;
-      const touchesFocus = focusId && (idA === focusId || idB === focusId);
+      const touchesHighlight = highlightEdgeId && (idA === highlightEdgeId || idB === highlightEdgeId);
       const bothActive = a.isActive && b.isActive;
 
-      let alpha = 0.08;
-      let width = 0.8;
+      let alpha = 0.14;
+      let width = 0.85;
       let strokeColor = "#94a3b8";
 
       if (!bothMatch) {
-        alpha = 0.025;
-      } else if (touchesFocus) {
-        alpha = 0.65;
-        width = 1.65;
+        alpha = 0.03;
+      } else if (touchesHighlight) {
+        alpha = 0.68;
+        width = 1.6;
         strokeColor = a.node.color;
+      } else if (isolateId) {
+        alpha = 0.05;
       } else if (bothActive) {
         alpha = 0.28;
-        width = 1.15;
+        width = 1.1;
         strokeColor = a.node.color;
-      } else {
-        alpha = 0.11;
       }
 
       ctx.beginPath();
@@ -546,33 +552,34 @@ class PolicySpace3D {
       ctx.lineWidth = width;
       ctx.stroke();
 
-      // Luminous signal pulse along highlighted or active synergy filaments
-      if (bothMatch && (touchesFocus || bothActive)) {
+      if (bothMatch && (touchesHighlight || (!isolateId && bothActive))) {
         const t = (this.time * 0.28 + edgeIdx * 0.17) % 1;
         const px = a.sx + (b.sx - a.sx) * t;
         const py = a.sy + (b.sy - a.sy) * t;
-        ctx.fillStyle = this._hexToRgba(a.node.color, touchesFocus ? 0.92 : 0.55);
+        ctx.fillStyle = this._hexToRgba(a.node.color, touchesHighlight ? 0.92 : 0.55);
         ctx.beginPath();
-        ctx.arc(px, py, touchesFocus ? 2.2 : 1.5, 0, Math.PI * 2);
+        ctx.arc(px, py, touchesHighlight ? 2.2 : 1.4, 0, Math.PI * 2);
         ctx.fill();
       }
     });
 
-    // Depth-sort back to front
     projected.sort((a, b) => a.z - b.z);
     this.projectedNodes = projected;
 
-    // Draw nodes
+    // Draw ALL 60 nodes vividly
     projected.forEach((item) => {
       if (!item.visible) return;
       const { node, sx, sy, radius, matches, isActive, isSelected, isHovered, depthNorm } = item;
-      const dimmed = !matches || (focusId && !neighborIds.has(node.policy.id));
+      const filteredOut = !matches;
+      const softDimmed = isolateId && !neighborIds.has(node.policy.id);
 
-      // Outer atmospheric glow (Harvard CID luminous node feel)
-      if (!dimmed && (isActive || isHovered || isSelected)) {
-        const glowR = radius * (isSelected || isHovered ? 3.2 : 2.35);
+      // Outer atmospheric glow for active, selected, hovered, or matching nodes
+      if (!filteredOut && !softDimmed) {
+        const glowMult = isSelected || isHovered ? 3.1 : isActive ? 2.25 : 1.55;
+        const glowAlpha = isSelected || isHovered ? 0.52 : isActive ? 0.30 : 0.14;
+        const glowR = radius * glowMult;
         const grad = ctx.createRadialGradient(sx, sy, radius * 0.2, sx, sy, glowR);
-        grad.addColorStop(0, this._hexToRgba(node.color, isSelected || isHovered ? 0.55 : 0.32));
+        grad.addColorStop(0, this._hexToRgba(node.color, glowAlpha));
         grad.addColorStop(1, this._hexToRgba(node.color, 0));
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -580,39 +587,46 @@ class PolicySpace3D {
         ctx.fill();
       }
 
-      // Core node orb
-      const coreAlpha = dimmed ? 0.14 : isActive ? 0.95 : 0.42 * depthNorm + 0.16;
+      // Core orb — clearly visible for ALL 60 policies (active = solid bright, inactive = crisp hollow/translucent orb)
+      const coreAlpha = filteredOut
+        ? 0.08
+        : softDimmed
+          ? 0.28
+          : isActive
+            ? 0.94
+            : 0.48 + 0.18 * depthNorm;
+
       ctx.fillStyle = this._hexToRgba(node.color, coreAlpha);
       ctx.beginPath();
       ctx.arc(sx, sy, radius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Bright specular core for active policies
-      if (isActive && !dimmed) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.45 + 0.35 * depthNorm})`;
+      // Bright specular core for enabled policies
+      if (isActive && !filteredOut && !softDimmed) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.42 + 0.32 * depthNorm})`;
         ctx.beginPath();
-        ctx.arc(sx - radius * 0.22, sy - radius * 0.22, radius * 0.36, 0, Math.PI * 2);
+        ctx.arc(sx - radius * 0.22, sy - radius * 0.22, radius * 0.34, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Crisp orbital ring for selected, hovered, or active nodes
-      if ((isSelected || isHovered) && !dimmed) {
+      // Crisp orbital ring
+      if ((isSelected || isHovered) && !filteredOut) {
         ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.9;
         ctx.beginPath();
-        ctx.arc(sx, sy, radius + 4.5, 0, Math.PI * 2);
+        ctx.arc(sx, sy, radius + 4.2, 0, Math.PI * 2);
         ctx.stroke();
-      } else if (isActive && !dimmed) {
-        ctx.strokeStyle = this._hexToRgba(node.color, 0.72);
-        ctx.lineWidth = 1.1;
+      } else if (!filteredOut && !softDimmed) {
+        ctx.strokeStyle = this._hexToRgba(node.color, isActive ? 0.72 : 0.55);
+        ctx.lineWidth = isActive ? 1.15 : 0.95;
         ctx.beginPath();
-        ctx.arc(sx, sy, radius + 2.6, 0, Math.PI * 2);
+        ctx.arc(sx, sy, radius + (isActive ? 2.4 : 1.5), 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Node code / title label for foreground, hovered, or selected nodes
-      const showTitle = isSelected || isHovered || (focusId && neighborIds.has(node.policy.id) && matches);
-      const showCode = !dimmed && (depthNorm > 0.74 || isActive);
+      // Labels
+      const showTitle = !filteredOut && (isSelected || isHovered || (isolateId && neighborIds.has(node.policy.id)));
+      const showCode = !filteredOut && !softDimmed && depthNorm > 0.62;
 
       if (showTitle) {
         const shortTitle = node.policy.title.length > 34
@@ -625,10 +639,10 @@ class PolicySpace3D {
         ctx.fillStyle = "rgba(241, 245, 249, 0.96)";
         ctx.fillText(shortTitle, sx, sy - radius - 8);
       } else if (showCode) {
-        ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+        ctx.font = "500 9px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
-        ctx.fillStyle = `rgba(203, 213, 225, ${Math.min(0.75, depthNorm * 0.75)})`;
-        ctx.fillText(node.policy.code, sx, sy + radius + 11);
+        ctx.fillStyle = `rgba(203, 213, 225, ${Math.min(0.72, depthNorm * 0.72)})`;
+        ctx.fillText(node.policy.code, sx, sy + radius + 10);
       }
     });
   }
