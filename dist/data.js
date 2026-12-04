@@ -1,22 +1,24 @@
 // ============================================================================
-// Fiscal & Policy Complexity Atlas — Verified Data & Fact-Checked Policy Graph
-// Sources: CBO (Nov 2026 Monthly Budget Review & Feb 2026 Outlook), GAO-25-107569,
-// GAO-26-108457, GAO-26-109135, GAO-27-108713, SIPRI (Apr 2026), CMS (Jun 2026),
-// CRFB (2026), Bent Flyvbjerg Oxford Database (16,000+ projects), Pew Charitable
-// Trusts (2024–2025), Brookings / Hamilton Project, KFF, Health Affairs, CSIS,
-// Quincy Institute, AEI, Heritage Foundation, NYU Transit Costs Project, OECD.
+// Fiscal & Well-Being Complexity Atlas — 60 Fact-Checked Policies Across 7 Clusters
+// Sources: CBO (Nov 2026 Monthly Budget Review, Feb 2026 Outlook, Oct 2026 Flood
+// Adaptation), GAO-25-107569, GAO-26-108457, GAO-27-108012, GAO-27-108713, SIPRI
+// (Apr 2026), CMS (Jun 2026), CRFB (2026), OECD Better Life Initiative, Amartya Sen,
+// Bent Flyvbjerg Oxford DB, James Heckman (NBER), Raj Chetty (Opportunity Insights),
+// Pew Charitable Trusts (2024–2025), Brookings / Hamilton Project, NBER (Jul 2026 NYC
+// Congestion Pricing), Brennan Center & PPI (2026), FERC Order 1920, KFF, Health
+// Affairs, CSIS, Quincy Institute, AEI, Heritage Foundation, NYU Transit Costs Project.
 // ============================================================================
 
 window.ATLAS_DATA = {
   baseline: {
     year: "FY 2026",
-    gdpT: 32.0,          // ~$32.0T nominal US GDP (CBO FY 2026)
-    outlaysT: 7.40,      // $7.4T federal outlays (CBO Nov 2026)
-    revenuesT: 5.42,     // $5.4T federal revenues (CBO Nov 2026)
-    deficitT: 1.98,      // ~$1.98T / 6.2% of GDP (CBO Nov 2026 Monthly Budget Review)
+    gdpT: 32.0,
+    outlaysT: 7.40,
+    revenuesT: 5.42,
+    deficitT: 1.98,
     deficitPctGdp: 6.2,
     targetPctGdp: 4.0,
-    debtPctGdp: 100.0,   // Federal debt held by public hit 100% of GDP in FY 2026 (CBO)
+    debtPctGdp: 100.0,
     fiftyYearAvgDeficit: 3.8,
     categories: [
       { id: "ss",       label: "Social Security", amountB: 1700, color: "#64748b" },
@@ -28,38 +30,107 @@ window.ATLAS_DATA = {
     ]
   },
 
+  // Rigorous 5-Pillar Well-Being Framework (OECD Better Life + Sen Capabilities + Chetty/Heckman)
+  wellbeingPillars: [
+    {
+      id: "healthspan",
+      name: "Healthspan & Physical Safety",
+      short: "Healthspan",
+      color: "#14b8a6",
+      basis: "WHO Social Determinants; CDC; NBER",
+      definition: "Years lived free of preventable chronic disease, toxic air/water/lead, traffic trauma, violent crime, and chronic sleep deprivation—not merely how much a country spends on late-stage hospital procedures."
+    },
+    {
+      id: "security",
+      name: "Economic Security & Time Sovereignty",
+      short: "Security & Time",
+      color: "#f59e0b",
+      basis: "OECD Better Life Index; Yale Budget Lab",
+      definition: "Freedom from catastrophic shocks (medical bankruptcy, eviction, unaffordable childcare) plus control over daily time—shorter commutes, predictable schedules, and minimal bureaucratic 'time tax.'"
+    },
+    {
+      id: "mobility",
+      name: "Agency & Upward Mobility",
+      short: "Agency & Mobility",
+      color: "#38bdf8",
+      basis: "Amartya Sen Capabilities; Raj Chetty (Opportunity Insights); Heckman",
+      definition: "Real freedom to change employers, move to high-opportunity cities, start a firm, or build skills regardless of childhood zip code—without job lock, non-competes, or housing walls blocking the door."
+    },
+    {
+      id: "connection",
+      name: "Social Connection & Civic Trust",
+      short: "Connection & Trust",
+      color: "#fb7185",
+      basis: "OECD Better Life; Opportunity Insights; U.S. Surgeon General",
+      definition: "Walkable neighborhoods, accessible 'third places' (parks, libraries, plazas), cross-class social ties, low loneliness, youth mental-health protection, and competent, responsive public institutions."
+    },
+    {
+      id: "stability",
+      name: "Environmental & Intergenerational Stability",
+      short: "Long-Run Stability",
+      color: "#84cc16",
+      basis: "OECD Future Well-Being Capital; CBO; GAO",
+      definition: "Preserving the four capital stocks that sustain future generations: reliable low-carbon energy, flood/heat resilience, intact ecosystems, and sustainable public finances instead of 120%-of-GDP debt."
+    }
+  ],
+
+  // 7 Non-Purple Semantic Clusters arranged harmoniously in 3D space
   clusters: {
     defense: {
       id: "defense",
       name: "Defense & Acquisition",
       short: "Defense",
       color: "#f59e0b",
-      center: [-1.75, 0.55, 0.35],
-      summary: "Fixing acquisition overruns, curbing cost-plus lock-in, and aligning global posture with fiscal reality."
+      center: [-1.95, 0.72, 0.45],
+      summary: "Curbing megaproject overruns, ending cost-plus lock-in, and aligning global posture with fiscal sustainability."
     },
     health: {
       id: "health",
       name: "Healthcare & Prevention",
       short: "Health & Prevention",
       color: "#14b8a6",
-      center: [0.15, 0.85, -0.75],
-      summary: "Lowering commercial/hospital price distortion, slashing billing waste, and investing upstream in preventative well-being."
+      center: [-0.25, 1.35, -0.85],
+      summary: "Lowering hospital/drug monopoly pricing, cutting billing waste, and investing upstream in healthspan."
     },
     housing: {
       id: "housing",
       name: "Housing Density & Job Mobility",
       short: "Housing & Mobility",
       color: "#38bdf8",
-      center: [1.75, -0.15, 0.45],
-      summary: "Legalizing denser homes near jobs and transit, removing career bottlenecks, and growing the GDP denominator."
+      center: [1.85, 0.55, 0.45],
+      summary: "Legalizing denser homes near jobs and transit, removing career barriers, and growing the productive GDP base."
+    },
+    education: {
+      id: "education",
+      name: "Education, Childhood & Human Capital",
+      short: "Education & Kids",
+      color: "#84cc16",
+      center: [1.55, -0.95, -0.65],
+      summary: "High-ROI early development, phonics, dual apprenticeships, and universal opportunity across zip codes."
+    },
+    energy: {
+      id: "energy",
+      name: "Energy, Grid & Climate Resilience",
+      short: "Energy & Resilience",
+      color: "#eab308",
+      center: [0.05, -1.35, -0.95],
+      summary: "Abundant low-carbon electricity, congestion pricing, urban cooling, and ending repeat-disaster subsidies."
+    },
+    civic: {
+      id: "civic",
+      name: "Justice, State Capacity & Civic Trust",
+      short: "Civic & Justice",
+      color: "#fb7185",
+      center: [-1.65, -0.85, -0.45],
+      summary: "Eliminating the bureaucratic 'time tax,' modernizing legal immigration, reforming incarceration, and rebuilding third places."
     },
     fiscal: {
       id: "fiscal",
       name: "Tax Base & Fiscal Rules",
       short: "Fiscal & Tax Base",
       color: "#f97316",
-      center: [-0.25, -1.25, 0.55],
-      summary: "Closing the tax gap, trimming distorting loopholes, stabilizing entitlements, and enforcing boom-time debt brakes."
+      center: [0.05, -0.25, 1.65],
+      summary: "Closing the tax gap, trimming distorting loopholes, stabilizing Social Security, and enforcing boom-time debt brakes."
     }
   },
 
@@ -67,35 +138,28 @@ window.ATLAS_DATA = {
     1: {
       id: 1,
       name: "Tier 1 · Common Sense",
-      subtitle: "“Why aren't we doing this already?” High-evidence, lower-friction reforms.",
+      subtitle: "“Wait, why aren't we doing this already?” High-evidence, lower-friction reforms across every sector.",
       short: "T1 Common Sense"
     },
     2: {
       id: 2,
       name: "Tier 2 · Structural Upgrades",
-      subtitle: "High-leverage reforms that confront entrenched lobbies and broken incentives.",
+      subtitle: "High-leverage reforms that confront entrenched lobbies, local bottlenecks, and broken incentives.",
       short: "T2 Structural"
     },
     3: {
       id: 3,
       name: "Tier 3 · System Redesigns",
-      subtitle: "“Just better stuff.” Deep institutional overhauls with big upside and real trade-offs.",
+      subtitle: "“Just better stuff.” Deep institutional overhauls with major well-being upside and real trade-offs.",
       short: "T3 Redesign"
     }
   },
 
   // ==========================================================================
-  // 36 FACT-CHECKED POLICIES
-  // annualFiscalB: Estimated steady-state annual federal deficit reduction ($B/yr)
-  //                (conservative mid-point of CBO/CRFB/GAO/think-tank estimates;
-  //                negative = upfront investment that pays back via health/GDP).
-  // gdpBoostPct:   Estimated 10-year cumulative real GDP level boost (%) from
-  //                productivity/labor-mobility/health gains (conservative range).
-  //                In the simulator, +1% GDP raises federal revenues by ~$60B/yr
-  //                and enlarges the GDP denominator.
+  // 60 FACT-CHECKED POLICIES ACROSS 7 CLUSTERS
   // ==========================================================================
   policies: [
-    // ---------------- CLUSTER 1: DEFENSE & ACQUISITION (8) ----------------
+    // ---------------- 1. DEFENSE & ACQUISITION (8) ----------------
     {
       id: "def-fixed-price",
       code: "D-01",
@@ -104,6 +168,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 20,
       gdpBoostPct: 0.0,
+      wellbeing: ["stability"],
       impactLabel: "$15–25B/yr saved",
       sources: "GAO-26-109135 (2026); Bent Flyvbjerg",
       mechanism: "Require prototypes to prove mature technology (TRL ≥ 7) before mass production begins. Restrict cost-plus contracts strictly to early R&D and mandate fixed-price contracts for production lots.",
@@ -118,6 +183,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 15,
       gdpBoostPct: 0.0,
+      wellbeing: ["connection", "stability"],
       impactLabel: "$10–20B/yr saved",
       sources: "GAO-27-108713 (Nov 2026); POGO; Taxpayers for Common Sense",
       mechanism: "Tie a percentage of administrative/overhead budgets to passing subsystem audits, retire duplicative legacy IT systems, and deploy modern ERP asset tracking for spare parts.",
@@ -132,6 +198,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 14,
       gdpBoostPct: 0.0,
+      wellbeing: ["stability"],
       impactLabel: "$10–18B/yr saved",
       sources: "GAO-26-108140 (Apr 2026); DoD Sustainment Reviews",
       mechanism: "Require DoD to acquire technical data rights and mandate open modular hardware/software interfaces so military depots and competing third-party vendors can repair gear and upgrade subsystems.",
@@ -146,6 +213,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 16,
       gdpBoostPct: 0.02,
+      wellbeing: ["stability"],
       impactLabel: "$12–20B/yr steady-state",
       sources: "CBO Support Cost Studies; DoD Infrastructure Reports",
       mechanism: "Authorize a new independent BRAC round to close ~15–20% of surplus domestic base capacity and trim overlapping defense agency headquarters and service contractors.",
@@ -160,6 +228,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 35,
       gdpBoostPct: 0.05,
+      wellbeing: ["stability"],
       impactLabel: "$25–45B/yr saved",
       sources: "CSIS; Quincy Institute; Flyvbjerg Modularity Principle",
       mechanism: "Rebalance procurement away from small fleets of ultra-expensive bespoke platforms toward mass-producible drones, loitering munitions, standardized naval hulls, and multi-year block buys.",
@@ -174,6 +243,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 42,
       gdpBoostPct: 0.0,
+      wellbeing: ["stability"],
       impactLabel: "$30–55B/yr saved",
       sources: "CBO (2026); GAO-25-107569; Taxpayers for Common Sense",
       mechanism: "Re-evaluate or extend Minuteman III life instead of absorbing uncontrolled Sentinel ICBM overruns (>$36B Nunn-McCurdy breach in one year) and avoid committing to a ~$1.2T continental missile shield.",
@@ -188,6 +258,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 75,
       gdpBoostPct: 0.0,
+      wellbeing: ["stability"],
       impactLabel: "$60–100B/yr saved",
       sources: "Quincy Institute; SIPRI (Apr 2026); CFR; CBO",
       mechanism: "Transition primary conventional deterrence in Europe to European NATO allies, reduce permanent Middle East/European garrisons, and size active-duty forces around maritime & homeland deterrence.",
@@ -202,6 +273,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 12,
       gdpBoostPct: 0.02,
+      wellbeing: ["stability"],
       impactLabel: "$8–15B/yr saved",
       sources: "RAND; GAO; CSIS",
       mechanism: "Replace erratic annual continuing resolutions with stable 3-to-5-year capital revolving accounts for vetted modular programs so shipyards and sub-tier suppliers can lock in bulk materials and steady workforces.",
@@ -209,7 +281,7 @@ window.ATLAS_DATA = {
       tradeoffs: "Reduces Congress's year-by-year appropriations leverage and makes it harder to abruptly reallocate funds if geopolitical priorities change mid-cycle."
     },
 
-    // ---------------- CLUSTER 2: HEALTHCARE & PREVENTION (11) ----------------
+    // ---------------- 2. HEALTHCARE & PREVENTION (11) ----------------
     {
       id: "hlt-site-neutral",
       code: "H-01",
@@ -218,11 +290,12 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 22,
       gdpBoostPct: 0.08,
+      wellbeing: ["security", "stability"],
       impactLabel: "$15–25B/yr federal ($40B+ total)",
       sources: "CBO (2026); CRFB (May 2026); KFF; PMC (Oct 2026)",
       mechanism: "Pay the exact same fee for routine outpatient visits, imaging, and drug infusions whether performed at an independent doctor's office or a hospital-owned clinic.",
-      evidence: "CBO (Dec 2026) found hospitals charge commercial insurers 240% of Medicare rates for outpatient services. Following CMS's 2025–2026 off-campus rules, an Oct 2026 PMC study found Medicare outpatient site-neutrality saves ~$6.5B/yr alone, while CRFB projects hundreds of billions over a decade if extended to commercial markets—also reducing hospitals' incentive to buy up independent doctors.",
-      tradeoffs: "Hospital associations (reported by KFF Health News) oppose cuts, arguing higher outpatient facility fees cross-subsidize 24/7 emergency rooms and uncompensated care. Requires a targeted stabilization fund for genuinely vulnerable rural/safety-net hospitals."
+      evidence: "CBO (Dec 2026) found hospitals charge commercial insurers 240% of Medicare rates for outpatient services. Following CMS's 2025–2026 off-campus rules, an Oct 2026 PMC study found Medicare outpatient site-neutrality saves ~$6.5B/yr alone, while CRFB projects hundreds of billions over a decade if extended to commercial markets.",
+      tradeoffs: "Hospital associations (reported by KFF Health News) oppose cuts, arguing higher outpatient facility fees cross-subsidize 24/7 emergency rooms and uncompensated care. Requires targeted rural/safety-net hospital support."
     },
     {
       id: "hlt-billing-transparency",
@@ -232,6 +305,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 12,
       gdpBoostPct: 0.12,
+      wellbeing: ["security", "healthspan"],
       impactLabel: "$8–15B/yr federal ($25B+ system)",
       sources: "Health Affairs; KFF; CMS",
       mechanism: "Mandate one standardized real-time electronic claims and prior-authorization protocol across all insurers, paired with strict fines for hospitals failing to publish machine-readable negotiated prices.",
@@ -246,9 +320,10 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 28,
       gdpBoostPct: 0.05,
+      wellbeing: ["healthspan", "security"],
       impactLabel: "$20–35B/yr federal",
       sources: "CBO; KFF; FTC PBM Reports",
-      mechanism: "Expand Medicare's Inflation Reduction Act negotiation authority to cover more high-spend brand drugs earlier, apply negotiated prices to commercial plans, and ban Pharmacy Benefit Managers from pocketing hidden rebate spreads.",
+      mechanism: "Expand Medicare's negotiation authority to cover more high-spend brand drugs earlier, apply negotiated prices to commercial plans, and ban Pharmacy Benefit Managers from pocketing hidden rebate spreads.",
       evidence: "CBO confirms federal drug negotiation lowers both Medicare outlays and patient copays. CMS (2026) identifies prescription drug prices as a leading near-term driver pushing U.S. health spending to $6.0T (18.7% of GDP).",
       tradeoffs: "Pharmaceutical groups and CBO analyses note that lower monopoly drug revenues modestly reduce R&D returns—CBO estimates roughly 1–2% fewer new drug approvals over coming decades."
     },
@@ -260,6 +335,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: -6,
       gdpBoostPct: 0.25,
+      wellbeing: ["healthspan", "stability", "mobility"],
       impactLabel: "-$6B/yr upfront · 3:1–10:1 health ROI",
       sources: "CDC; EPA; NBER; OECD",
       mechanism: "Complete nationwide replacement of lead water service lines, upgrade HVAC/HEPA ventilation in public schools and transit, and tighten fine-particle (PM2.5) pollution enforcement.",
@@ -274,6 +350,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 8,
       gdpBoostPct: 0.15,
+      wellbeing: ["healthspan", "security"],
       impactLabel: "$5–10B/yr net savings + faster access",
       sources: "CBO; Commonwealth Fund; Brookings",
       mechanism: "Lift the 1997 cap on Medicare-funded medical residency slots (prioritizing primary care, geriatrics, and psychiatry), grant full practice authority to nurse practitioners/PAs nationwide, and streamline licensure for qualified foreign-trained physicians.",
@@ -288,9 +365,10 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 14,
       gdpBoostPct: 0.12,
+      wellbeing: ["healthspan"],
       impactLabel: "+$10–15B/yr revenue + lower chronic disease",
       sources: "CDC; OECD; UK Soft Drinks Levy Evaluations",
-      mechanism: "Enact a tiered manufacturer levy on high-sugar drinks (incentivizing formula reformulation like the UK levy), clear front-of-pack nutrition labels, scratch-cooked school lunches, and shift agricultural subsidies toward fruits, vegetables, and legumes.",
+      mechanism: "Enact a tiered manufacturer levy on high-sugar drinks (incentivizing formula reformulation like the UK levy), clear front-of-pack nutrition labels, and shift agricultural subsidies toward fruits, vegetables, and legumes.",
       evidence: "The UK's tiered Soft Drinks Industry Levy cut sugar content in soft drinks by over 30% as manufacturers reformulated to avoid higher tax brackets, while funding school sports and nutrition.",
       tradeoffs: "Excise taxes are regressive on lower-income households unless paired with fresh-produce subsidies/rebates; faces fierce lobbying from beverage and ultra-processed food industries."
     },
@@ -302,6 +380,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 12,
       gdpBoostPct: 0.20,
+      wellbeing: ["healthspan", "security"],
       impactLabel: "Budget-neutral to $15B/yr long-run savings",
       sources: "Health Affairs; USPSTF; CDC Diabetes Prevention Program",
       mechanism: "Replace rushed 15-minute fee-for-service primary visits with risk-adjusted monthly per-patient payments that reward blood-pressure control, embedded behavioral/mental healthcare, lifestyle coaching, and bulk-negotiated obesity/metabolic medications.",
@@ -316,6 +395,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 35,
       gdpBoostPct: 0.15,
+      wellbeing: ["security", "stability"],
       impactLabel: "$25–50B/yr federal (via lower premiums)",
       sources: "CBO (Dec 2026); Brookings; FTC",
       mechanism: "Aggressively block horizontal hospital mergers and vertical buyouts of physician groups; cap commercial prices in concentrated markets (and out-of-network billing) at 150–175% of Medicare rates.",
@@ -330,6 +410,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 95,
       gdpBoostPct: 0.45,
+      wellbeing: ["mobility", "security"],
       impactLabel: "+$80–140B/yr fiscal capacity + job mobility",
       sources: "CBO Tax Expenditure Reports; Brookings; Heritage",
       mechanism: "Gradually cap and phase out the ~$350B+/yr federal tax exclusion for employer-sponsored insurance, converting it into portable, age/income-adjusted health credits or universal baseline coverage tied to the person—not the job.",
@@ -344,6 +425,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 80,
       gdpBoostPct: 0.30,
+      wellbeing: ["healthspan", "security", "stability"],
       impactLabel: "$60–110B/yr federal ($150B+ national)",
       sources: "Health Affairs; AMA Journal of Ethics; Maryland HSCRC",
       mechanism: "Preserve multiple public and private insurers (like Germany, Switzerland, or Japan), but establish one uniform regulated fee schedule and annual global hospital budgets across all payers, paired with auto-enrollment.",
@@ -358,6 +440,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 45,
       gdpBoostPct: 0.25,
+      wellbeing: ["healthspan", "security", "mobility"],
       impactLabel: "Lower total NHE (up to -$0.7T/yr); net fiscal depends on tax swap",
       sources: "CBO (2020/2022 Single-Payer Reports); PNHP; CRFB; Manhattan Institute",
       mechanism: "Consolidate core coverage into a universal federal payer (Medicare-based fee schedule) eliminating deductibles/medical bankruptcy, financed by replacing private premiums with dedicated payroll/income taxes (modeled here as net fiscal gain after matching replacement tax).",
@@ -365,7 +448,7 @@ window.ATLAS_DATA = {
       tradeoffs: "CBO also projects sharply higher federal outlays requiring large broad-based taxes (CRFB/Manhattan Institute emphasize major tax-design hurdles), greater demand-driven wait times/congestion where provider supply lags, and job displacement in private health insurance."
     },
 
-    // ---------------- CLUSTER 3: HOUSING DENSITY & JOB MOBILITY (10) ----------------
+    // ---------------- 3. HOUSING DENSITY & JOB MOBILITY (10) ----------------
     {
       id: "hsg-parking-minimums",
       code: "M-01",
@@ -374,6 +457,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 5,
       gdpBoostPct: 0.20,
+      wellbeing: ["security", "connection", "stability"],
       impactLabel: "-10–15% build cost · denser walkable blocks",
       sources: "Donald Shoup; Sightline Institute; Pew",
       mechanism: "Condition federal highway/transit grants on states and cities eliminating mandatory off-street parking quotas for new housing and small businesses, letting developers build only the parking residents actually want.",
@@ -388,6 +472,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 4,
       gdpBoostPct: 0.18,
+      wellbeing: ["security", "connection"],
       impactLabel: "-6–13% build cost · unlocks family-sized flats",
       sources: "Pew Charitable Trusts (Feb & Nov 2025); Niskanen; Sightline",
       mechanism: "Update state building codes (mirroring Seattle, Honolulu, and European standards) to allow sprinklered, fire-hardened apartment buildings up to 6 stories with one central stairwell instead of two.",
@@ -402,6 +487,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 10,
       gdpBoostPct: 0.35,
+      wellbeing: ["mobility", "security"],
       impactLabel: "+0.35% GDP · unlocks cross-state careers",
       sources: "Brookings; The Hamilton Project (Kleiner); FTC",
       mechanism: "Enact universal interstate compacts recognizing state licenses across borders (nurses, teachers, electricians, counselors) and convert unnecessary low-risk occupational licenses into voluntary certifications.",
@@ -416,6 +502,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 8,
       gdpBoostPct: 0.25,
+      wellbeing: ["mobility"],
       impactLabel: "+0.25% GDP · faster wage & startup growth",
       sources: "FTC; The Hamilton Project; Brookings",
       mechanism: "Enact statutory federal prohibition on employer non-compete agreements for workers below senior executive thresholds, relying instead on targeted NDA and trade-secret law.",
@@ -430,10 +517,11 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 18,
       gdpBoostPct: 1.25,
+      wellbeing: ["mobility", "security", "connection", "stability"],
       impactLabel: "+1.0–1.5% GDP (conservative) · major rent relief",
       sources: "Hsieh & Moretti (AEA); Brookings; Pew Minneapolis Study (2024)",
       mechanism: "Tie federal infrastructure grants to state reforms legalizing 4-plexes/townhomes on residential lots and 5–8 story mixed-use apartments by-right within 800m of rail and frequent bus stations.",
-      evidence: "Hsieh & Moretti (American Economic Review / Macroeconomics) showed housing supply restrictions in high-productivity metros trapped millions of workers out of top job markets, depressing U.S. GDP by multiple percentage points. Pew (2024) found Minneapolis's supply reforms held rent growth near ~1% over 5 years while peer cities surged.",
+      evidence: "Hsieh & Moretti (AEA) showed housing supply restrictions in high-productivity metros trapped millions of workers out of top job markets, depressing U.S. GDP by multiple percentage points. Pew (2024) found Minneapolis's supply reforms held rent growth near ~1% over 5 years while peer cities surged.",
       tradeoffs: "Strong opposition from existing homeowners worried about neighborhood character, traffic, school crowding, or slower home-equity appreciation; requires parallel upgrades to local water, sewer, and transit capacity."
     },
     {
@@ -444,6 +532,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: -5,
       gdpBoostPct: 0.22,
+      wellbeing: ["healthspan", "connection", "stability"],
       impactLabel: "-$5B/yr shift · cuts chronic disease & crashes",
       sources: "CDC; WHO; NACTO; USDOT",
       mechanism: "Reallocate a share of urban highway-widening funds into connected protected bike lanes, continuous shaded sidewalks, raised crosswalks, and 20-mph neighborhood speed designs.",
@@ -458,6 +547,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 15,
       gdpBoostPct: 0.40,
+      wellbeing: ["security", "mobility", "stability"],
       impactLabel: "-30–50% transit/grid build cost · faster delivery",
       sources: "NYU Transit Costs Project; Brookings; Flyvbjerg",
       mechanism: "Build in-house public engineering capacity, adopt standardized off-the-shelf station designs (Madrid/Paris model), enforce 1–2 year permitting shot-clocks for clean energy, infill housing, and transit, and narrow NEPA litigation delays.",
@@ -472,6 +562,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: -10,
       gdpBoostPct: 0.45,
+      wellbeing: ["security", "mobility"],
       impactLabel: "+0.45% GDP · boosts prime-age labor supply",
       sources: "Brookings; Aspen Institute; CBO Labor Studies",
       mechanism: "Create universal portable benefit accounts (retirement, paid leave) that travel automatically between employers and gig work, paired with zoning/licensing reforms to expand affordable neighborhood childcare supply.",
@@ -486,6 +577,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 6,
       gdpBoostPct: 0.50,
+      wellbeing: ["security", "mobility", "stability"],
       impactLabel: "+0.50% GDP · ends vacant-lot speculation",
       sources: "Lincoln Institute of Land Policy; OECD",
       mechanism: "Incentivize states and cities to shift local property taxes off buildings/improvements (which punishes building housing) onto unimproved land value (which makes holding vacant urban lots or surface parking lots expensive).",
@@ -500,6 +592,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: -8,
       gdpBoostPct: 0.65,
+      wellbeing: ["mobility", "connection", "stability"],
       impactLabel: "+0.65% GDP · self-financing dense hubs",
       sources: "OECD; World Bank; Transit Costs Project",
       mechanism: "Modernize metro commuter lines into high-frequency electrified regional rail and empower transit agencies to develop and lease dense housing/retail directly over stations and yards, capturing the land-value surge created by rail.",
@@ -507,7 +600,373 @@ window.ATLAS_DATA = {
       tradeoffs: "Requires significant upfront capital, high institutional competence, and overcoming fragmented U.S. municipal zoning across dozens of suburban jurisdictions."
     },
 
-    // ---------------- CLUSTER 4: FISCAL & TAX BASE (7) ----------------
+    // ---------------- 4. EDUCATION, CHILDHOOD & HUMAN CAPITAL (8) ----------------
+    {
+      id: "edu-phonics-tutoring",
+      code: "E-01",
+      title: "Science of Reading (Structured Phonics) & High-Dosage Tutoring",
+      cluster: "education",
+      tier: 1,
+      annualFiscalB: -4,
+      gdpBoostPct: 0.28,
+      wellbeing: ["mobility", "connection"],
+      impactLabel: "-$4B/yr · proven literacy & math leap",
+      sources: "NAEP; NBER; Brookings Education Studies",
+      mechanism: "Tie federal Title I education grants to evidence-based structured phonics instruction in K–3 and fund targeted small-group high-dosage tutoring (3×/week) for students falling behind in reading or math.",
+      evidence: "Mississippi's statewide adoption of structured phonics and early reading coaching lifted its 4th-grade NAEP scores from near the bottom to above the national average. Randomized trials consistently show high-dosage tutoring is one of the highest-impact K–12 interventions.",
+      tradeoffs: "Requires retraining teachers and funding trained tutors; school districts often resist federal curriculum guardrails."
+    },
+    {
+      id: "edu-meals-sleep",
+      code: "E-02",
+      title: "Universal Scratch-Cooked School Meals & Later Teen Start Times",
+      cluster: "education",
+      tier: 1,
+      annualFiscalB: -8,
+      gdpBoostPct: 0.14,
+      wellbeing: ["healthspan", "security"],
+      impactLabel: "-$8B/yr · better teen sleep, focus & health",
+      sources: "CDC; American Academy of Pediatrics; Brookings",
+      mechanism: "Provide universal nutritious, minimally processed school breakfasts/lunches (ending means-testing paperwork) and incentivize middle and high schools to start at 8:30 AM or later.",
+      evidence: "CDC and AAP research shows teens' circadian clocks shift later during puberty; starting high school after 8:30 AM boosts sleep, cuts teen depression and car crashes, and improves attendance. Universal school meals eliminate administrative stigma and boost nutrition.",
+      tradeoffs: "Universal meals cost ~$8–10B/yr federally; later high school start times require rescheduling bus tiers and after-school sports/childcare."
+    },
+    {
+      id: "edu-college-accountability",
+      code: "E-03",
+      title: "Higher-Ed Risk-Sharing & Program Earnings Transparency",
+      cluster: "education",
+      tier: 1,
+      annualFiscalB: 16,
+      gdpBoostPct: 0.10,
+      wellbeing: ["security", "mobility"],
+      impactLabel: "$12–20B/yr saved · curbs predatory debt",
+      sources: "CBO Student Loan Analyses; Brookings; AEI",
+      mechanism: "Require colleges receiving federal student loans to pay a small share of unpaid balances for degree programs whose graduates persistently fail to out-earn high school grads, and publish clear net-price & earnings dashboards.",
+      evidence: "Unlimited federal Grad PLUS and undergraduate lending enabled rapid tuition inflation without tying institutional funding to student outcomes. Risk-sharing aligns university incentives with graduate employability.",
+      tradeoffs: "Could discourage colleges from admitting lower-income or higher-risk students unless risk-sharing formulas adjust carefully for incoming student demographics and public-service majors."
+    },
+    {
+      id: "edu-apprenticeships",
+      code: "E-04",
+      title: "German/Swiss-Style Dual Apprenticeships & Vocational Pathways",
+      cluster: "education",
+      tier: 2,
+      annualFiscalB: -5,
+      gdpBoostPct: 0.42,
+      wellbeing: ["mobility", "security"],
+      impactLabel: "+0.42% GDP · debt-free high-wage careers",
+      sources: "OECD; Brookings; Aspen Institute",
+      mechanism: "Establish national portable industry credentials and co-funded employer apprenticeships starting in 11th/12th grade and community colleges across nursing/allied health, grid electricians, software, and advanced manufacturing.",
+      evidence: "In Switzerland and Germany, ~50–70% of youth enter paid dual-track apprenticeships, producing far lower youth unemployment and strong middle-class wages without four-year student debt.",
+      tradeoffs: "Requires sustained employer buy-in (firms worry competitors will poach trained apprentices) and overcoming cultural stigma that views non-college tracks as second-tier."
+    },
+    {
+      id: "edu-early-childhood",
+      code: "E-05",
+      title: "High-Quality Targeted Early Childhood & Nurse Home-Visiting",
+      cluster: "education",
+      tier: 2,
+      annualFiscalB: -12,
+      gdpBoostPct: 0.38,
+      wellbeing: ["healthspan", "mobility", "security"],
+      impactLabel: "High Heckman ROI (quality-dependent)",
+      sources: "James Heckman (NBER); Nurse-Family Partnership; Brookings",
+      mechanism: "Scale voluntary Nurse-Family Partnership home visits for low-income first-time parents and fund strictly audited, high-quality early childhood care targeted to disadvantaged families.",
+      evidence: "Nobel laureate James Heckman's analyses of Perry Preschool and Abecedarian show high-quality targeted early interventions yield strong long-run returns in adult earnings, health, and lower crime—while studies of Tennessee's pre-K prove under-resourced generic classrooms can fade out, making quality standards non-negotiable.",
+      tradeoffs: "Upfront spending hits budgets now while fiscal paybacks arrive 15–25 years later; scaling small demonstration quality nationwide is operationally difficult."
+    },
+    {
+      id: "edu-school-finance",
+      code: "E-06",
+      title: "Decouple K-12 Funding From Hyper-Local Property Taxes",
+      cluster: "education",
+      tier: 2,
+      annualFiscalB: 0,
+      gdpBoostPct: 0.25,
+      wellbeing: ["mobility", "connection"],
+      impactLabel: "State-level shift · narrows zip-code gaps",
+      sources: "Raj Chetty (Opportunity Atlas 2026); Brookings",
+      mechanism: "Shift school finance from fragmented local property-tax districts to state-level weighted per-pupil funding (weighted higher for poverty/special needs) paired with open enrollment and Chetty-style housing mobility vouchers.",
+      evidence: "Raj Chetty's Opportunity Atlas (40M+ records) proves a child's census tract powerfully shapes adult earnings and health; tying school budgets to affluent enclave property taxes reinforces exclusionary zoning.",
+      tradeoffs: "Wealthy suburban districts fiercely oppose pooling local property-tax revenues statewide; funding alone improves outcomes only when paired with strong instructional standards."
+    },
+    {
+      id: "edu-child-allowance",
+      code: "E-07",
+      title: "Universal Streamlined Child Allowance (Zero Benefit Cliffs)",
+      cluster: "education",
+      tier: 3,
+      annualFiscalB: -35,
+      gdpBoostPct: 0.30,
+      wellbeing: ["security", "healthspan", "mobility"],
+      impactLabel: "-$35B/yr net (after consolidating credits)",
+      sources: "National Academies of Sciences; Niskanen Center; CBO",
+      mechanism: "Replace overlapping child tax breaks and steep benefit cliffs with a simple, automatic monthly child allowance that phases down smoothly at higher incomes—giving families predictable breathing room.",
+      evidence: "The 2021 expanded Child Tax Credit cut U.S. child poverty nearly in half within months; National Academies research links reduced childhood poverty to better brain development, school attainment, and lower future health costs.",
+      tradeoffs: "Costs tens of billions annually even after consolidating older credits; critics (e.g., some labor economists) debate whether removing work requirements modestly reduces labor-force participation among some parents."
+    },
+    {
+      id: "edu-skills-accounts",
+      code: "E-08",
+      title: "Portable Lifetime Skills Accounts for AI & Career Transitions",
+      cluster: "education",
+      tier: 3,
+      annualFiscalB: -8,
+      gdpBoostPct: 0.28,
+      wellbeing: ["mobility", "security"],
+      impactLabel: "-$8B/yr · cushions AI job churn",
+      sources: "OECD; The Hamilton Project; Singapore SkillsFuture",
+      mechanism: "Provide every adult a portable retraining stipend (modeled on Singapore's SkillsFuture) redeemable strictly at outcomes-audited short credentials, community colleges, and technical bootcamps.",
+      evidence: "Traditional 4-year degrees are too slow and rigid for mid-career workers displaced by automation or AI; portable modular skill credits raise career resilience and wage adaptability.",
+      tradeoffs: "Without strict placement-rate auditing, training vouchers can be captured by low-quality for-profit providers—requiring rigorous outcome enforcement."
+    },
+
+    // ---------------- 5. ENERGY, GRID & CLIMATE RESILIENCE (8) ----------------
+    {
+      id: "eng-transmission",
+      code: "G-01",
+      title: "Interregional Transmission Permitting & FERC Order 1920",
+      cluster: "energy",
+      tier: 1,
+      annualFiscalB: 6,
+      gdpBoostPct: 0.35,
+      wellbeing: ["security", "stability"],
+      impactLabel: "+0.35% GDP · cuts power bills & blackouts",
+      sources: "FERC Order 1920 (2024–2026); Princeton REPEAT; R Street",
+      mechanism: "Grant FERC federal backstop siting authority for high-voltage interstate transmission lines (matching existing federal authority for natural-gas pipelines) and enforce multi-regional cost allocation.",
+      evidence: "Over 2,000 GW of cheap solar, wind, and storage sit stuck in U.S. grid interconnection queues. Expanding interregional transmission lowers household electricity bills, stabilizes AI/industrial power demand, and cuts blackout risk during extreme heat/cold.",
+      tradeoffs: "State utility commissions and landowners along transmission corridors resist federal eminent domain and cost-sharing across state lines."
+    },
+    {
+      id: "eng-nfip-flood",
+      code: "G-02",
+      title: "Reform Flood Insurance (NFIP) & End Repeat-Disaster Subsidies",
+      cluster: "energy",
+      tier: 1,
+      annualFiscalB: 14,
+      gdpBoostPct: 0.08,
+      wellbeing: ["security", "stability"],
+      impactLabel: "$10–18B/yr saved · stops repeat flood losses",
+      sources: "GAO-27-108012 (Oct 2026); CBO-62839 (Oct 2026)",
+      mechanism: "Complete actuarial risk pricing for the National Flood Insurance Program (which owes Treasury ~$22.5B per CRS/GAO Nov 2026), mandate upfront property-level flood/wildfire risk disclosure before sales, and fund one-time voluntary buyouts instead of repeatedly rebuilding flooded homes.",
+      evidence: "GAO (Nov 2026) found ~86% of high-risk U.S. properties still lack NFIP coverage, exposing taxpayers to ad-hoc disaster bailouts, while subsidized repeat-loss properties account for a disproportionate share of claims.",
+      tradeoffs: "Actuarial premiums raise housing costs sharply for existing working-class homeowners in coastal or river floodplains—requiring means-tested transition vouchers or buyout assistance."
+    },
+    {
+      id: "eng-cooling-noise",
+      code: "G-03",
+      title: "Urban Tree Canopies, Cool Roofs & Traffic Noise Standards",
+      cluster: "energy",
+      tier: 1,
+      annualFiscalB: -3,
+      gdpBoostPct: 0.08,
+      wellbeing: ["healthspan", "connection", "stability"],
+      impactLabel: "-$3B/yr · cuts heat deaths, AC bills & stress",
+      sources: "WHO Environmental Noise Guidelines; EPA; CDC",
+      mechanism: "Require reflective/green roofs on large commercial flat roofs, fund urban tree-canopy planting in historically paved low-income heat islands, and enforce acoustic camera/muffler standards on loud urban vehicles.",
+      evidence: "Urban heat islands can run 5–10°F hotter than shaded neighborhoods, driving summer heat hospitalizations and power spikes. WHO links chronic road-traffic noise directly to hypertension, sleep disruption, and cardiovascular disease.",
+      tradeoffs: "Modest municipal tree-maintenance budgets; acoustic enforcement cameras face privacy and anti-fine pushback from motorists."
+    },
+    {
+      id: "eng-congestion-pricing",
+      code: "G-04",
+      title: "Downtown Congestion Pricing With Transit Capital Lockbox",
+      cluster: "energy",
+      tier: 2,
+      annualFiscalB: 10,
+      gdpBoostPct: 0.18,
+      wellbeing: ["healthspan", "security", "connection", "stability"],
+      impactLabel: "Faster ambulances (-65s) + self-funded transit",
+      sources: "MTA (2026); NBER (Jul 2026); Tax Foundation; Vital City",
+      mechanism: "Authorize and incentivize major congested U.S. metros (SF, LA, Boston, DC, Chicago) to adopt variable peak-hour cordon tolls dedicated strictly to bus/rail upgrades.",
+      evidence: "NYC's Year-1 Congestion Relief Zone (2025–2026) cut vehicle entries 11% (~67,000 fewer cars/day), raised >$550M for MTA capital upgrades, and a July 2026 NBER paper found it cut EMS ambulance response times by 63–70 seconds (5–6%).",
+      tradeoffs: "Politically unpopular with suburban commuters lacking good transit alternatives (Vital City also notes operating overhead trimmed early net margins); requires low-income exemptions and visible bus/rail improvements from Day 1."
+    },
+    {
+      id: "eng-nuclear-geothermal",
+      code: "G-05",
+      title: "Modernize Nuclear Licensing (NRC) & Fast-Track Geothermal",
+      cluster: "energy",
+      tier: 2,
+      annualFiscalB: 4,
+      gdpBoostPct: 0.28,
+      wellbeing: ["stability", "healthspan"],
+      impactLabel: "+0.28% GDP · clean 24/7 firm power",
+      sources: "MIT Energy Initiative; Breakthrough Institute; DOE",
+      mechanism: "Shift the Nuclear Regulatory Commission to predictable, risk-informed milestone licensing for standardized reactors (enabling Flyvbjerg-style modular builds) and extend oil/gas permitting categorical exclusions to next-gen enhanced geothermal.",
+      evidence: "Clean, firm 24/7 baseload power complements intermittent solar/wind, slashing total decarbonization costs and eliminating coal/gas PM2.5 mortality without overbuilding massive battery banks.",
+      tradeoffs: "Nuclear plants still face high upfront capital costs and long-term waste-repository politics; streamlining NRC oversight must strictly preserve radiation safety credibility."
+    },
+    {
+      id: "eng-dynamic-vpp",
+      code: "G-06",
+      title: "Dynamic Electricity Pricing & Virtual Power Plants (VPPs)",
+      cluster: "energy",
+      tier: 2,
+      annualFiscalB: 3,
+      gdpBoostPct: 0.16,
+      wellbeing: ["security", "stability"],
+      impactLabel: "Saves $10B+/yr in utility peaker costs",
+      sources: "DOE VPP Liftoff Report; FERC; RMI",
+      mechanism: "Reform state utility rate structures so households with EVs, heat pumps, smart thermostats, and home batteries earn real-time payments for shifting load away from peak summer/winter hours.",
+      evidence: "DOE estimates scaling Virtual Power Plants to 80–160 GW by 2030 could meet 10–20% of U.S. peak electricity demand at roughly half the cost of building new fossil peaker plants—lowering utility bills for all ratepayers.",
+      tradeoffs: "Incumbent investor-owned utilities often resist VPPs because their regulated profits depend on building capital-intensive grid hardware; low-income households without smart appliances need bill-spike protections."
+    },
+    {
+      id: "eng-clean-standard",
+      code: "G-07",
+      title: "Tech-Neutral Clean Electricity Standard & Border Carbon Adjustment",
+      cluster: "energy",
+      tier: 3,
+      annualFiscalB: 25,
+      gdpBoostPct: 0.12,
+      wellbeing: ["healthspan", "stability"],
+      impactLabel: "+$20–30B/yr border revenue · cleaner air",
+      sources: "Resources for the Future; OECD; CBO",
+      mechanism: "Replace volatile, complex clean-energy tax credits with a predictable, technology-neutral emissions performance standard paired with a foreign pollution border fee on carbon-intensive imported steel, cement, and aluminum.",
+      evidence: "Predictable standards let markets pick the cheapest clean mix (solar, storage, nuclear, geothermal) while border adjustments prevent carbon leakage and reward cleaner U.S. manufacturing.",
+      tradeoffs: "Border fees can trigger trade retaliation from partner countries and raise intermediate industrial input costs (steel, cement) for construction."
+    },
+    {
+      id: "eng-adaptation-bank",
+      code: "G-08",
+      title: "Proactive Disaster Adaptation & Resilient Building Codes",
+      cluster: "energy",
+      tier: 3,
+      annualFiscalB: 10,
+      gdpBoostPct: 0.15,
+      wellbeing: ["healthspan", "security", "stability"],
+      impactLabel: "Cuts future disaster bailouts & insurance spikes",
+      sources: "CBO-62839 (Oct 2026); GAO-26-109045; NIBS",
+      mechanism: "Tie federal FEMA disaster eligibility to states adopting modern wildfire-, hurricane-, and flood-resilient building codes, undergrounding high-risk power lines, and pre-investing in nature-based flood buffers.",
+      evidence: "CBO (Oct 2026) and NIBS mitigation studies find proactive flood and wildfire hardening significantly reduces both catastrophic property losses and federal disaster-relief outlays over 30-year horizons.",
+      tradeoffs: "Hardened building codes add modest upfront construction costs (1–3%), which developers sometimes resist unless paired with zoning/permitting cost savings."
+    },
+
+    // ---------------- 6. JUSTICE, STATE CAPACITY & CIVIC TRUST (8) ----------------
+    {
+      id: "civ-time-tax",
+      code: "C-01",
+      title: "End the 'Time Tax': Pre-Filled Free Tax Filing & Unified Benefits Portal",
+      cluster: "civic",
+      tier: 1,
+      annualFiscalB: 8,
+      gdpBoostPct: 0.18,
+      wellbeing: ["security", "connection"],
+      impactLabel: "Saves 1B+ household hrs/yr + $8B admin waste",
+      sources: "Yale Budget Lab (2024); Tax Policy Center; Estonia MTA; Tax Foundation",
+      mechanism: "Provide permanent free, pre-populated federal tax filing for simple W-2/1099 earners (using data the IRS already holds) and connect state/federal eligibility databases so citizens don't re-submit identical paperwork across agencies.",
+      evidence: "Americans spend over a billion hours and tens of billions of dollars annually filing routine taxes and navigating benefits paperwork. Estonia and Nordic countries process simple personal returns in minutes online with near-zero friction.",
+      tradeoffs: "Tax Foundation cautions that the U.S. tax code's complex family/deduction rules limit how many returns can be 100% automatic without also simplifying deductions; commercial tax-prep firms strongly lobby against public filing."
+    },
+    {
+      id: "civ-immigration",
+      code: "C-02",
+      title: "Clear Legal Immigration Backlogs & Portable High-Skill Work Visas",
+      cluster: "civic",
+      tier: 1,
+      annualFiscalB: 45,
+      gdpBoostPct: 0.85,
+      wellbeing: ["mobility", "stability", "security"],
+      impactLabel: "+$45B/yr fiscal + 0.85% GDP (counters aging)",
+      sources: "CBO (Feb 2026 Outlook & 2024 Analysis); Brookings; AEI; AAF",
+      mechanism: "Recapture unused employment green cards, abolish arbitrary per-country caps, staple green cards to U.S. STEM/medical PhDs, and make work visas portable across employers—paired with fast, orderly border asylum adjudication.",
+      evidence: "CBO's Feb 2026 Outlook explicitly found that lower immigration added $0.5 trillion to projected 10-year deficits by shrinking the working-age taxpayer base, whereas clearing legal work backlogs boosts GDP, innovation, and Social Security/Medicare payroll taxes.",
+      tradeoffs: "Rapid local population inflows can strain tight municipal housing, schools, and clinics unless paired with pro-housing supply reforms; some domestic workers worry about wage competition in specific narrow sectors."
+    },
+    {
+      id: "civ-youth-digital",
+      code: "C-03",
+      title: "Youth Digital Safety, Phone-Free Schools & Gambling Guardrails",
+      cluster: "civic",
+      tier: 1,
+      annualFiscalB: 2,
+      gdpBoostPct: 0.12,
+      wellbeing: ["healthspan", "connection"],
+      impactLabel: "Targets teen anxiety, sleep & addiction",
+      sources: "U.S. Surgeon General; CDC Youth Data; NBER",
+      mechanism: "Adopt bell-to-bell smartphone-free K–12 schools, require chronological/non-addictive default feeds and privacy-preserving age checks for minors under 16, and restrict predatory 24/7 mobile sports-betting inducement ads.",
+      evidence: "CDC youth mental-health indicators deteriorated sharply alongside 24/7 algorithmic smartphone adoption, while early school-district phone bans report measurable gains in focus, social interaction, and lower cyberbullying; mobile sports-betting legalization has driven rising household financial distress.",
+      tradeoffs: "Age-verification mandates raise legitimate First Amendment and user-privacy concerns if implemented poorly (must use device-level/zero-knowledge tokens rather than handing IDs to every website); sportsbooks and platforms strongly lobby against ad/algorithm limits."
+    },
+    {
+      id: "civ-justice-reentry",
+      code: "C-04",
+      title: "Swift-and-Certain Deterrence, Crisis Diversion & Prison Re-Entry",
+      cluster: "civic",
+      tier: 2,
+      annualFiscalB: 22,
+      gdpBoostPct: 0.25,
+      wellbeing: ["healthspan", "security", "mobility", "connection"],
+      impactLabel: "$15–30B/yr public savings + lower recidivism",
+      sources: "Brennan Center for Justice (2026); Prison Policy Initiative (Nov 2026); Brookings",
+      mechanism: "Reallocate funding within America's ~$270B/yr criminal justice system away from long, counterproductive sentences for non-violent offenses toward high-clearance community policing (swift, certain accountability for violent crime), 988 mental-health crisis teams, and prison vocational/addiction rehab.",
+      evidence: "Brennan Center and Prison Policy Initiative (2026) document >50% 3-year recidivism and ~$500k in lost lifetime earnings per incarcerated person. Criminological evidence shows certainty of apprehension deters violent crime far more effectively than ultra-long prison terms, while prison education cuts re-offending sharply.",
+      tradeoffs: "Poorly executed decarceration without genuine mental-health beds, addiction treatment, and swift accountability for repeat violent offenders risks public disorder and erodes civic trust."
+    },
+    {
+      id: "civ-state-tech",
+      code: "C-05",
+      title: "Rebuild In-House Public Tech & Engineering Capacity",
+      cluster: "civic",
+      tier: 2,
+      annualFiscalB: 14,
+      gdpBoostPct: 0.12,
+      wellbeing: ["connection", "stability"],
+      impactLabel: "$10–18B/yr saved · fewer IT/infra disasters",
+      sources: "GAO IT Modernization Reports (2025); NYU Transit Costs Project; Niskanen",
+      mechanism: "Create competitive market-rate pay bands for civil-service software engineers, data scientists, procurement officers, and infrastructure engineers so agencies manage complex builds internally instead of outsourcing core competence to consultants.",
+      evidence: "GAO (June 2025) found federal IT modernization routinely runs billions over budget because agencies lack technical staff to oversee contractors. Similarly, European transit agencies build rail 3–6× cheaper largely because they maintain deep in-house engineering teams.",
+      tradeoffs: "Faces resistance from federal pay-scale rigidity and large government consulting contractors; higher public-sector tech salaries draw short-term political criticism even when they save multiples in avoided overruns."
+    },
+    {
+      id: "civ-broadband-repair",
+      code: "C-06",
+      title: "Broadband Competition & National Consumer Right-to-Repair",
+      cluster: "civic",
+      tier: 2,
+      annualFiscalB: 2,
+      gdpBoostPct: 0.18,
+      wellbeing: ["security", "mobility", "stability"],
+      impactLabel: "Cuts household internet & replacement bills",
+      sources: "FCC; FTC; Brookings",
+      mechanism: "Ban exclusive landlord-ISP monopoly contracts in apartment buildings, streamline utility-pole access for competing fiber providers, and pass national consumer right-to-repair laws covering phones, appliances, cars, and farm equipment.",
+      evidence: "Americans pay noticeably more for slower home broadband than European/Asian peers due to local ISP monopolies, while locked-down hardware diagnostics force premature replacement of working electronics and tractors.",
+      tradeoffs: "Manufacturers argue right-to-repair can complicate cybersecurity, IP protection, and device safety warranties; incumbent ISPs argue pole-access rules reduce their return on rural network builds."
+    },
+    {
+      id: "civ-third-places",
+      code: "C-07",
+      title: "Civic 'Third Places' & Public Realm Investment (Parks, Libraries, Plazas)",
+      cluster: "civic",
+      tier: 3,
+      annualFiscalB: -6,
+      gdpBoostPct: 0.12,
+      wellbeing: ["connection", "healthspan", "mobility"],
+      impactLabel: "-$6B/yr · directly combats loneliness & builds trust",
+      sources: "Raj Chetty (Opportunity Insights); U.S. Surgeon General; OECD",
+      mechanism: "Co-fund walkable neighborhood libraries (extended evening/weekend hours), green parks, public pools, and civic plazas—especially in newly upzoned urban neighborhoods.",
+      evidence: "Chetty's Opportunity Insights research identified 'economic connectedness'—friendships across income lines built in shared schools, parks, and civic spaces—as the single strongest predictor of upward mobility, while the Surgeon General equates chronic social isolation's mortality risk to smoking.",
+      tradeoffs: "Carries ongoing municipal operating and maintenance costs; public spaces succeed only when paired with clean upkeep and visible neighborhood safety."
+    },
+    {
+      id: "civ-sunset-evidence",
+      code: "C-08",
+      title: "Civil Service Modernization & 10-Year Evidence Sunsets",
+      cluster: "civic",
+      tier: 3,
+      annualFiscalB: 20,
+      gdpBoostPct: 0.10,
+      wellbeing: ["connection", "stability"],
+      impactLabel: "$15–25B/yr saved · retires broken programs",
+      sources: "GAO; Volcker Alliance; Brookings",
+      mechanism: "Replace slow, rigid federal hiring with streamlined skills-based recruitment, empower accountable agency executives, and attach mandatory 10-year independent GAO/CBO outcome audits to major spending programs and tax breaks so ineffective ones automatically sunset.",
+      evidence: "Dozens of outdated federal subsidies and overlapping programs survive indefinitely on legislative autopilot. Structured evidence reviews redirect money toward policies that actually move well-being metrics.",
+      tradeoffs: "Creates uncertainty for long-term multi-year grants and researchers if Congress uses sunset reviews as political leverage rather than objective evaluation."
+    },
+
+    // ---------------- 7. FISCAL & TAX BASE (7) ----------------
     {
       id: "fis-irs-taxgap",
       code: "F-01",
@@ -516,6 +975,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 55,
       gdpBoostPct: 0.0,
+      wellbeing: ["connection", "stability"],
       impactLabel: "+$40–70B/yr collected (taxes already owed)",
       sources: "CBO; U.S. Treasury Tax Gap Reports",
       mechanism: "Maintain multi-year funding for modern IRS data systems and specialized auditors targeting complex partnerships, pass-through entities, and offshore avoidance—without raising statutory tax rates.",
@@ -530,6 +990,7 @@ window.ATLAS_DATA = {
       tier: 1,
       annualFiscalB: 80,
       gdpBoostPct: 0.05,
+      wellbeing: ["connection", "stability"],
       impactLabel: "+$60–110B/yr revenue",
       sources: "CBO Budget Options (2025–2034); CRFB; Tax Foundation",
       mechanism: "Tax carried interest as ordinary income, reform stepped-up basis on large inherited capital gains (above a generous exemption), and repeal special-interest corporate/fossil-fuel tax carve-outs.",
@@ -544,6 +1005,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 85,
       gdpBoostPct: 0.08,
+      wellbeing: ["security", "stability"],
       impactLabel: "+$70–120B/yr + cools housing price inflation",
       sources: "CBO; Brookings; Tax Policy Center",
       mechanism: "Cap the tax value of itemized deductions (e.g., at 28%) and gradually lower the mortgage interest deduction cap—redirecting a fraction to first-time buyer down-payment support only in supply-reforming jurisdictions.",
@@ -558,6 +1020,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 95,
       gdpBoostPct: 0.10,
+      wellbeing: ["healthspan", "stability"],
       impactLabel: "+$80–130B/yr net + sharp PM2.5 health gains",
       sources: "CBO; Resources for the Future; OECD",
       mechanism: "Levy an economy-wide fee on carbon and air-pollution emissions ($35–$50/ton rising steadily), rebating ~30–40% to lower- and middle-income households and devoting the net remainder to deficit reduction and grid upgrades.",
@@ -572,6 +1035,7 @@ window.ATLAS_DATA = {
       tier: 2,
       annualFiscalB: 130,
       gdpBoostPct: 0.0,
+      wellbeing: ["security", "stability"],
       impactLabel: "+$110–160B/yr · closes ~70%+ of shortfall",
       sources: "CBO; CRFB (July 2026); SSA Actuaries",
       mechanism: "Raise or apply a secondary payroll tax on earnings above the taxable cap (e.g., >$250k–$400k), modestly slow initial benefit growth for top-quintile earners via progressive indexing, and boost minimum benefits for lifelong low-wage workers.",
@@ -586,6 +1050,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 210,
       gdpBoostPct: 0.0,
+      wellbeing: ["stability"],
       impactLabel: "+$180–260B/yr net (after progressive prebate)",
       sources: "OECD; Tax Policy Center; CRFB; CBO",
       mechanism: "Adopt a modest 5% broad-based VAT (far below Europe's 19–22%), paired with an automatic monthly cash 'prebate' covering taxes on basic essentials for lower-income households so the net tax burden remains progressive.",
@@ -600,6 +1065,7 @@ window.ATLAS_DATA = {
       tier: 3,
       annualFiscalB: 65,
       gdpBoostPct: 0.15,
+      wellbeing: ["stability", "security"],
       impactLabel: "Locks ≤3–4% boom deficit · cuts interest costs",
       sources: "CRFB; Swiss Federal Finance Administration; CBO",
       mechanism: "Enact a statutory rule requiring balanced or ≤3% structural deficits during periods of low unemployment—with automatic 50/50 spending-and-revenue triggers if Congress misses targets—while explicitly allowing counter-cyclical borrowing in recessions.",
@@ -608,9 +1074,9 @@ window.ATLAS_DATA = {
     }
   ],
 
-  // Causal / Synergy edges connecting complementary policies in 3D Product Space
+  // 76 Causal / Synergy Filaments across all 7 clusters
   edges: [
-    // Defense internal cluster
+    // Defense internal
     ["def-fixed-price", "def-right-to-repair", "Shared modular standards cut both build & repair overruns"],
     ["def-fixed-price", "def-attritable-modular", "Mature Lego-like subsystems enable fixed-price mass production"],
     ["def-fixed-price", "def-multiyear-capital", "Stable capital budgets let contractors accept fixed-price risk"],
@@ -620,7 +1086,7 @@ window.ATLAS_DATA = {
     ["def-nuclear-missile-cap", "def-allied-restraint", "Focused deterrence aligns with realistic global posture"],
     ["def-brac-overhead", "def-allied-restraint", "Right-sizing posture frees both domestic & overseas bases"],
 
-    // Healthcare & Prevention internal cluster
+    // Health internal
     ["hlt-site-neutral", "hlt-antitrust-caps", "Eliminating hospital fee bonuses removes the incentive to buy up doctors"],
     ["hlt-billing-transparency", "hlt-all-payer", "Uniform electronic claims are the backbone of all-payer rate setting"],
     ["hlt-site-neutral", "hlt-all-payer", "Standardized rates across sites simplify multi-payer price schedules"],
@@ -633,7 +1099,7 @@ window.ATLAS_DATA = {
     ["hlt-decouple-employer", "hlt-single-payer-hybrid", "Ending employer tie-in is the prerequisite to universal public coverage"],
     ["hlt-antitrust-caps", "hlt-all-payer", "Curbing hospital monopolies transitions smoothly into all-payer caps"],
 
-    // Housing, Transit & Job Mobility internal cluster
+    // Housing & Mobility internal
     ["hsg-parking-minimums", "hsg-single-stair", "Both slash infill construction costs on compact urban lots"],
     ["hsg-single-stair", "hsg-upzone-transit", "Single-stair codes make 4–6 story transit-zone apartments viable for families"],
     ["hsg-parking-minimums", "hsg-active-streets", "Less mandatory parking frees urban space for bikeways, trees & sidewalks"],
@@ -644,42 +1110,85 @@ window.ATLAS_DATA = {
     ["mob-noncompete", "mob-portable-childcare", "Portable benefits let workers actually act on the freedom to switch jobs"],
     ["hsg-upzone-transit", "mob-licensing", "Housing supply in boom cities + license reciprocity unlocks interstate moves"],
 
-    // Fiscal internal cluster
+    // Education & Human Capital internal
+    ["edu-phonics-tutoring", "edu-early-childhood", "Early readiness compounds into 3rd-grade literacy & adult mobility"],
+    ["edu-meals-sleep", "edu-phonics-tutoring", "Well-fed, rested students absorb instruction far more effectively"],
+    ["edu-college-accountability", "edu-apprenticeships", "Curbing low-ROI degrees elevates paid dual-track apprenticeships"],
+    ["edu-apprenticeships", "edu-skills-accounts", "Lifelong modular credentials extend apprenticeship agility to mid-career adults"],
+    ["edu-early-childhood", "edu-child-allowance", "Cash stability + quality early care form Heckman's core childhood foundation"],
+    ["edu-school-finance", "edu-phonics-tutoring", "Equitable weighted funding finances high-dosage tutoring where needed most"],
+
+    // Energy & Resilience internal
+    ["eng-transmission", "eng-nuclear-geothermal", "Interregional lines carry firm nuclear & geothermal power to demand hubs"],
+    ["eng-transmission", "eng-dynamic-vpp", "Smart peak-shaving + interstate lines minimize total grid build cost"],
+    ["eng-nfip-flood", "eng-adaptation-bank", "Stopping repeat flood subsidies frees funds for proactive resilient levees & codes"],
+    ["eng-congestion-pricing", "eng-cooling-noise", "Fewer downtown cars directly slash urban exhaust, heat, and traffic noise"],
+    ["eng-nuclear-geothermal", "eng-clean-standard", "Tech-neutral clean standards unlock investment in firm zero-carbon baseload"],
+
+    // Civic & Justice internal
+    ["civ-time-tax", "civ-state-tech", "In-house public software engineers make pre-filled filing & unified portals work"],
+    ["civ-state-tech", "civ-sunset-evidence", "Modern agency data enables real 10-year outcome auditing"],
+    ["civ-youth-digital", "civ-third-places", "Kids put phones away when safe parks, libraries & hangouts actually exist"],
+    ["civ-justice-reentry", "civ-third-places", "Strong neighborhood civic fabric and re-entry support reinforce public safety"],
+    ["civ-broadband-repair", "civ-time-tax", "Affordable fast broadband lets every household use frictionless digital public services"],
+
+    // Fiscal internal
     ["fis-irs-taxgap", "fis-loopholes", "Simpler, loophole-free rules make high-end tax enforcement far easier"],
     ["fis-loopholes", "fis-deduction-caps", "Broadening the base raises revenue without hiking marginal work rates"],
     ["fis-carbon-fee", "fis-vat-prebate", "Rebate/prebate infrastructure keeps consumption & carbon pricing progressive"],
     ["fis-ss-solvency", "fis-debt-brake", "Stabilizing entitlements makes a 3–4% boom-time debt brake credible"],
 
-    // CROSS-CLUSTER SYNERGIES (The "Economic Complexity" bridges!)
+    // CROSS-CLUSTER COMPLEXITY BRIDGES
     ["hlt-decouple-employer", "mob-noncompete", "Ending health-insurance job lock + non-competes unleashes labor mobility"],
     ["hlt-decouple-employer", "mob-portable-childcare", "Fully portable health + retirement accounts decouple security from 1 employer"],
     ["hsg-active-streets", "hlt-capitated-prevention", "Walkable, bikeable neighborhoods act as built-in preventative medicine"],
     ["hsg-active-streets", "hlt-lead-air", "Fewer urban car miles cut PM2.5 air pollution & traffic trauma"],
+    ["eng-congestion-pricing", "hsg-rail-value-capture", "Congestion tolls finance the high-frequency transit that makes dense hubs thrive"],
+    ["eng-congestion-pricing", "hlt-capitated-prevention", "NBER (2026) showed NYC congestion pricing sped up EMS ambulances by 63–70 seconds"],
+    ["eng-cooling-noise", "hlt-lead-air", "Urban canopies + quiet streets + clean air form holistic environmental prevention"],
+    ["eng-transmission", "hsg-transit-permitting", "Shared permitting shot-clocks unblock both clean power lines and dense transit"],
+    ["eng-nfip-flood", "hsg-upzone-transit", "End subsidies for flood-zone sprawl while legalizing safe, dense urban housing"],
+    ["fis-carbon-fee", "eng-clean-standard", "Pollution pricing accelerates clean electricity & border industrial standards"],
     ["fis-carbon-fee", "hlt-lead-air", "Carbon/pollution pricing slashes PM2.5 hospitalizations & asthma"],
     ["fis-deduction-caps", "hsg-upzone-transit", "Ending mortgage-interest price inflation complements new housing supply"],
     ["def-fixed-price", "hsg-transit-permitting", "Modularity & 'think slow, act fast' cure both defense AND transit overruns"],
-    ["def-multiyear-capital", "hsg-transit-permitting", "Multi-year capital discipline prevents stop-start cost blowups across sectors"],
-    ["hsg-upzone-transit", "fis-debt-brake", "Higher productivity & GDP growth shrink the deficit-to-GDP denominator"],
-    ["hlt-all-payer", "fis-debt-brake", "Curbing Medicare/health inflation is essential to stabilize long-term debt"]
+    ["def-multiyear-capital", "civ-state-tech", "In-house technical staff + stable capital budgets cure public megaproject bloat"],
+    ["def-right-to-repair", "civ-broadband-repair", "Right-to-repair breaks proprietary lock-in across both military depots and consumer gear"],
+    ["edu-meals-sleep", "hlt-nutrition-sugar", "Whole-food school meals + sugar reformulation prevent obesity from childhood"],
+    ["edu-meals-sleep", "civ-youth-digital", "Later school start times + phone-free schools directly restore teen sleep & mental health"],
+    ["edu-early-childhood", "mob-portable-childcare", "Affordable quality childcare lifts both child development and parent careers"],
+    ["edu-early-childhood", "civ-justice-reentry", "Heckman data shows early childhood investment prevents downstream incarceration"],
+    ["edu-school-finance", "hsg-upzone-transit", "Decoupling schools from local property taxes removes a key barrier to upzoning"],
+    ["edu-apprenticeships", "mob-licensing", "Portable apprenticeships + interstate license recognition build a fluid skilled workforce"],
+    ["civ-immigration", "hlt-primary-workforce", "Streamlined medical/STEM visas rapidly ease primary-care & engineering shortages"],
+    ["civ-immigration", "hsg-upzone-transit", "Pro-housing supply reforms let cities absorb global talent without rent spikes"],
+    ["civ-immigration", "fis-ss-solvency", "Younger legal workers directly strengthen Social Security & Medicare payroll bases"],
+    ["civ-time-tax", "fis-irs-taxgap", "Pre-filled filing for simple earners frees IRS bandwidth for complex high-end audits"],
+    ["civ-time-tax", "edu-child-allowance", "Unified digital eligibility delivers child allowances with near-zero administrative friction"],
+    ["hsg-upzone-transit", "civ-third-places", "Dense neighborhoods thrive when paired with vibrant parks, libraries & plazas"],
+    ["hsg-upzone-transit", "fis-debt-brake", "Higher productivity & GDP growth shrink the deficit-to-GDP denominator"]
   ],
 
   // ==========================================================================
-  // PRESET SCENARIOS (Non-prescriptive, letting users compare trade-offs)
+  // PRESET SCENARIOS
   // ==========================================================================
   presets: {
     tier1: {
       name: "Tier 1 Only · Common Sense",
-      description: "Activates every Tier 1 ('why aren't we doing this?') reform across all four clusters. Shows how far pure common sense gets you (~1.0–1.2% of GDP), and why hitting ≤4.0% also takes structural choices.",
+      description: "Activates all 23 Tier 1 ('why aren't we doing this?') reforms across all 7 clusters: acquisition discipline, site-neutral health, phonics/meals, transmission/NFIP, ending the 'time tax,' clearing legal immigration backlogs, and tax-gap closing. Gets you most of the way from 6.2% → ~4.5% of GDP while lifting every well-being pillar.",
       ids: [
         "def-fixed-price", "def-audit-inventory", "def-right-to-repair",
         "hlt-site-neutral", "hlt-billing-transparency", "hlt-drug-pbm", "hlt-lead-air",
         "hsg-parking-minimums", "hsg-single-stair", "mob-licensing", "mob-noncompete",
+        "edu-phonics-tutoring", "edu-meals-sleep", "edu-college-accountability",
+        "eng-transmission", "eng-nfip-flood", "eng-cooling-noise",
+        "civ-time-tax", "civ-immigration", "civ-youth-digital",
         "fis-irs-taxgap", "fis-loopholes"
       ]
     },
     balanced4: {
-      name: "Path to ≤4.0% · Growth + Restraint",
-      description: "Combines acquisition discipline, hospital/drug price reforms, preventative health, transit upzoning & job mobility, loophole closing, and Social Security solvency—bringing the FY 2026 deficit below 4.0% of GDP without a single-payer overhaul or national VAT.",
+      name: "Path to ≤4.0% · Balanced Well-Being",
+      description: "Combines Tier 1 common sense with targeted Tier 2 structural upgrades across all 7 domains—bringing the FY 2026 deficit cleanly below 4.0% of GDP while simultaneously advancing healthspan, upward mobility, clean energy, and civic trust without a national VAT or single-payer disruption.",
       ids: [
         "def-fixed-price", "def-audit-inventory", "def-right-to-repair",
         "def-brac-overhead", "def-attritable-modular", "def-nuclear-missile-cap",
@@ -687,12 +1196,15 @@ window.ATLAS_DATA = {
         "hlt-primary-workforce", "hlt-nutrition-sugar", "hlt-capitated-prevention", "hlt-antitrust-caps",
         "hsg-parking-minimums", "hsg-single-stair", "mob-licensing", "mob-noncompete",
         "hsg-upzone-transit", "hsg-active-streets", "hsg-transit-permitting",
+        "edu-phonics-tutoring", "edu-meals-sleep", "edu-college-accountability", "edu-apprenticeships", "edu-early-childhood",
+        "eng-transmission", "eng-nfip-flood", "eng-cooling-noise", "eng-congestion-pricing", "eng-nuclear-geothermal",
+        "civ-time-tax", "civ-immigration", "civ-youth-digital", "civ-justice-reentry", "civ-state-tech",
         "fis-irs-taxgap", "fis-loopholes", "fis-deduction-caps", "fis-ss-solvency", "fis-debt-brake"
       ]
     },
     overhaul: {
-      name: "Full Prevention & Mobility Redesign",
-      description: "Full structural ambition: decoupled portable healthcare + all-payer rate setting, dense LVT + regional rail, strategic defense restraint, carbon fee, and a progressive VAT with prebate—pushing deficits near 2.5% of GDP with maximum long-run growth, alongside steep political trade-offs.",
+      name: "Full Well-Being & Mobility Overhaul",
+      description: "Maximizes all 5 well-being pillars—adding decoupled portable healthcare + all-payer rates, universal child allowance, LVT + Tokyo-style rail, civic third places, strategic defense restraint, carbon fee, and a 5% VAT with prebate—driving deficits well under 3.0% of GDP alongside major political trade-offs.",
       ids: [
         "def-fixed-price", "def-audit-inventory", "def-right-to-repair",
         "def-brac-overhead", "def-attritable-modular", "def-nuclear-missile-cap",
@@ -703,6 +1215,12 @@ window.ATLAS_DATA = {
         "hsg-parking-minimums", "hsg-single-stair", "mob-licensing", "mob-noncompete",
         "hsg-upzone-transit", "hsg-active-streets", "hsg-transit-permitting",
         "mob-portable-childcare", "hsg-lvt", "hsg-rail-value-capture",
+        "edu-phonics-tutoring", "edu-meals-sleep", "edu-college-accountability",
+        "edu-apprenticeships", "edu-early-childhood", "edu-school-finance", "edu-child-allowance", "edu-skills-accounts",
+        "eng-transmission", "eng-nfip-flood", "eng-cooling-noise",
+        "eng-congestion-pricing", "eng-nuclear-geothermal", "eng-dynamic-vpp", "eng-clean-standard", "eng-adaptation-bank",
+        "civ-time-tax", "civ-immigration", "civ-youth-digital",
+        "civ-justice-reentry", "civ-state-tech", "civ-broadband-repair", "civ-third-places", "civ-sunset-evidence",
         "fis-irs-taxgap", "fis-loopholes", "fis-deduction-caps", "fis-carbon-fee",
         "fis-ss-solvency", "fis-vat-prebate", "fis-debt-brake"
       ]
@@ -710,7 +1228,7 @@ window.ATLAS_DATA = {
   },
 
   // ==========================================================================
-  // SECTION 2: ANATOMY OF OVERRUNS (FACT-CHECKED RESEARCH)
+  // ANATOMY OF OVERRUNS
   // ==========================================================================
   overruns: {
     ironLawStats: [

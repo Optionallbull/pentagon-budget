@@ -1,10 +1,11 @@
 // ============================================================================
-// app.js — Interactive Deficit Simulator, Inspector Drawer & 36-Policy Matrix
+// app.js — Interactive Deficit & 5-Pillar Well-Being Simulator (60 Policies)
 // ============================================================================
 
 (function () {
   const DATA = window.ATLAS_DATA;
   const policyMap = new Map(DATA.policies.map((p) => [p.id, p]));
+  const pillarMap = new Map(DATA.wellbeingPillars.map((w) => [w.id, w]));
 
   // State
   const state = {
@@ -13,6 +14,7 @@
     mode: "productspace3D",
     filterCluster: "all",
     filterTier: "all",
+    filterPillar: "all",
     searchQuery: "",
     selectedId: "hsg-upzone-transit"
   };
@@ -30,6 +32,8 @@
     kpiDirect: document.getElementById("kpiDirect"),
     kpiGdp: document.getElementById("kpiGdp"),
     kpiCount: document.getElementById("kpiCount"),
+    wbTelemetryBar: document.getElementById("wbTelemetryBar"),
+    wbPillarsGrid: document.getElementById("wbPillarsGrid"),
     catalogRoot: document.getElementById("policyCatalogRoot"),
     searchInput: document.getElementById("policySearch"),
     overrunsStats: document.getElementById("ironLawStats"),
@@ -38,7 +42,7 @@
     limitsGrid: document.getElementById("whyNotEveryGrid")
   };
 
-  // ---------------- Fiscal & GDP Math (CBO-grounded rules of thumb) ----------------
+  // ---------------- Fiscal, GDP & 5-Pillar Well-Being Math ----------------
   function computeSimulation() {
     const base = DATA.baseline;
     const baseDeficitB = base.deficitT * 1000; // $1,980B (6.2% of $32T)
@@ -47,10 +51,27 @@
     const hasAllPayer = state.activeIds.has("hlt-all-payer");
     const hasSinglePayer = state.activeIds.has("hlt-single-payer-hybrid");
 
+    // Track 5-pillar well-being coverage
+    const pillarTotal = {};
+    const pillarActive = {};
+    DATA.wellbeingPillars.forEach((w) => {
+      pillarTotal[w.id] = 0;
+      pillarActive[w.id] = 0;
+    });
+
+    DATA.policies.forEach((p) => {
+      (p.wellbeing || []).forEach((wid) => {
+        if (pillarTotal[wid] !== undefined) pillarTotal[wid]++;
+      });
+    });
+
     state.activeIds.forEach((id) => {
       const p = policyMap.get(id);
       if (!p) return;
-      // Avoid double-counting overlapping full-system healthcare overhauls
+      (p.wellbeing || []).forEach((wid) => {
+        if (pillarActive[wid] !== undefined) pillarActive[wid]++;
+      });
+
       if (id === "hlt-single-payer-hybrid" && hasAllPayer) {
         rawGdpBoostPct += p.gdpBoostPct * 0.25;
         return;
@@ -59,18 +80,26 @@
       rawGdpBoostPct += p.gdpBoostPct;
     });
 
-    // Cap cumulative 10-yr real GDP level lift conservatively at 4.5%
-    const gdpBoostPct = Math.min(4.5, rawGdpBoostPct);
+    // Cap cumulative 10-yr real GDP level lift conservatively at 5.5% across all 7 domains
+    const gdpBoostPct = Math.min(5.5, rawGdpBoostPct);
     const newGdpT = base.gdpT * (1 + gdpBoostPct / 100);
     // Conservative CBO rule-of-thumb net federal revenue feedback (~14% of added GDP after wage-indexed entitlements)
     const growthRevenueB = (newGdpT - base.gdpT) * 1000 * 0.14;
     const primaryReductionB = directFiscalB + growthRevenueB;
-    // Steady-state interest savings on reduced annual borrowing (~6% compounding over 3-5 yrs at ~4.3% rates)
     const interestSavingsB = Math.max(0, primaryReductionB * 0.06);
     const totalReductionB = primaryReductionB + interestSavingsB;
 
     const newDeficitB = Math.max(0, baseDeficitB - totalReductionB);
     const newDeficitPct = (newDeficitB / (newGdpT * 1000)) * 100;
+
+    const pillarScores = DATA.wellbeingPillars.map((w) => ({
+      id: w.id,
+      short: w.short,
+      color: w.color,
+      active: pillarActive[w.id],
+      total: pillarTotal[w.id],
+      pct: pillarTotal[w.id] ? Math.round((pillarActive[w.id] / pillarTotal[w.id]) * 100) : 0
+    }));
 
     return {
       directFiscalB: Math.round(directFiscalB),
@@ -81,7 +110,8 @@
       newGdpT: Number(newGdpT.toFixed(2)),
       newDeficitB: Math.round(newDeficitB),
       newDeficitPct: Number(newDeficitPct.toFixed(2)),
-      overlapWarning: hasAllPayer && hasSinglePayer
+      overlapWarning: hasAllPayer && hasSinglePayer,
+      pillarScores
     };
   }
 
@@ -126,17 +156,15 @@
     el.tooltip.style.top = Math.max(pad, top) + "px";
   }
 
-  // ---------------- Render Telemetry & Inspector ----------------
+  // ---------------- Render Telemetry & 5-Pillar Well-Being Bar ----------------
   function updateTelemetry() {
     const sim = computeSimulation();
     const isTarget = sim.newDeficitPct <= DATA.baseline.targetPctGdp;
 
     el.deficitPctVal.textContent = sim.newDeficitPct.toFixed(2) + "% GDP";
     el.deficitPctVal.className = "meter-value " + (isTarget ? "is-target" : "is-over");
-
     el.deficitDollarVal.textContent = "$" + (sim.newDeficitB / 1000).toFixed(2) + "T";
 
-    // Bar spans 0% to 8% GDP (so 4.0% target sits exactly at 50%)
     const pctWidth = Math.min(100, Math.max(3, (sim.newDeficitPct / 8.0) * 100));
     el.meterFill.style.width = pctWidth + "%";
     el.meterFill.className = "meter-fill" + (isTarget ? " is-target" : "");
@@ -152,10 +180,36 @@
     if (state.activePreset && DATA.presets[state.activePreset]) {
       el.scenarioText.textContent = DATA.presets[state.activePreset].description;
     } else if (state.activeIds.size === 0) {
-      el.scenarioText.textContent = "Baseline FY 2026 (CBO Nov 2026): 6.2% deficit ($1.98T), 100% public debt-to-GDP. Click any 3D node or toggle policies below to build your path to ≤4.0%.";
+      el.scenarioText.textContent = "Baseline FY 2026 (CBO Nov 2026): 6.2% deficit ($1.98T), 100% public debt-to-GDP. Click any 3D node or toggle policies below to build a high-well-being path to ≤4.0%.";
     } else {
       el.scenarioText.textContent = `Custom portfolio (${state.activeIds.size} policies active): combines $${sim.directFiscalB}B/yr direct fiscal reform + $${sim.growthRevenueB}B/yr pro-growth revenue + ~$${sim.interestSavingsB}B/yr debt-service relief.${sim.overlapWarning ? " (Note: All-Payer and Single-Payer overlap is de-duplicated automatically.)" : ""}`;
     }
+
+    // Live 5-Pillar Well-Being Profile Strip
+    el.wbTelemetryBar.innerHTML = sim.pillarScores.map((ps) => {
+      const isFiltered = state.filterPillar === ps.id;
+      return `
+        <button class="wb-pill-meter ${isFiltered ? "is-selected" : ""}" data-pillar-filter="${ps.id}" title="Filter catalog by ${ps.short}">
+          <div class="wb-pill-head">
+            <span>${ps.short}</span>
+            <strong>${ps.active}/${ps.total}</strong>
+          </div>
+          <div class="wb-pill-track">
+            <div class="wb-pill-fill" style="width:${ps.pct}%;background:${ps.color}"></div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    el.wbTelemetryBar.querySelectorAll("[data-pillar-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-pillar-filter");
+        state.filterPillar = state.filterPillar === val ? "all" : val;
+        updateTelemetry();
+        renderCatalog();
+        document.getElementById("policy-catalog").scrollIntoView({ behavior: "smooth" });
+      });
+    });
 
     space.setState({
       activeIds: state.activeIds,
@@ -174,12 +228,18 @@
     const tier = DATA.tiers[p.tier];
     const isOn = state.activeIds.has(p.id);
 
-    // Find connected synergy neighbors
     const synergies = [];
     DATA.edges.forEach(([a, b, desc]) => {
       if (a === p.id) synergies.push({ other: policyMap.get(b), desc });
       else if (b === p.id) synergies.push({ other: policyMap.get(a), desc });
     });
+
+    const wbBadges = (p.wellbeing || [])
+      .map((wid) => {
+        const w = pillarMap.get(wid);
+        return w ? `<span class="wb-tag"><span class="legend-dot" style="background:${w.color}"></span>${w.short}</span>` : "";
+      })
+      .join("");
 
     el.inspector.innerHTML = `
       <div>
@@ -188,7 +248,7 @@
       </div>
 
       <button class="toggle-policy-btn ${isOn ? "is-on" : ""}" id="inspectorToggleBtn">
-        ${isOn ? "✓ Active in Your ≤4% Plan (Click to Remove)" : "+ Add Policy to Your ≤4% Plan"}
+        ${isOn ? "✓ Active in Your Plan (Click to Remove)" : "+ Add Policy to Your Plan"}
       </button>
 
       <div class="inspector-metrics">
@@ -200,6 +260,11 @@
           <span class="k">10-Yr GDP / Mobility</span>
           <span class="v">${p.gdpBoostPct > 0 ? "+" + p.gdpBoostPct.toFixed(2) + "% GDP" : "Direct Fiscal"}</span>
         </div>
+      </div>
+
+      <div class="inspector-block">
+        <h4>Well-Being Pillars Advanced</h4>
+        <div class="wb-tag-row">${wbBadges}</div>
       </div>
 
       <div class="inspector-block">
@@ -251,7 +316,18 @@
     });
   }
 
-  // ---------------- Render Static Research Section (Anatomy of Overruns) ----------------
+  // ---------------- Render Defining Well-Being Section ----------------
+  function renderWellbeingSection() {
+    el.wbPillarsGrid.innerHTML = DATA.wellbeingPillars.map((w, idx) => `
+      <article class="editorial-card">
+        <div class="meta" style="color:${w.color}">Pillar 0${idx + 1} · ${w.basis}</div>
+        <h4>${w.name}</h4>
+        <p>${w.definition}</p>
+      </article>
+    `).join("");
+  }
+
+  // ---------------- Render Anatomy of Overruns ----------------
   function renderOverrunsSection() {
     const ov = DATA.overruns;
 
@@ -288,17 +364,27 @@
     `).join("");
   }
 
-  // ---------------- Render Extensive 36-Policy Tiered Matrix ----------------
+  // ---------------- Render 60-Policy Matrix ----------------
   function renderCatalog() {
     const q = state.searchQuery.trim().toLowerCase();
     const tiersToShow = state.filterTier === "all" ? [1, 2, 3] : [Number(state.filterTier)];
 
-    let html = "";
+    const activePillarNote = state.filterPillar !== "all"
+      ? `<div class="pillar-filter-banner">
+           Filtering by Well-Being Pillar: <strong>${pillarMap.get(state.filterPillar).name}</strong>
+           <button class="mini-btn" id="clearPillarBtn">Clear Pillar Filter</button>
+         </div>`
+      : "";
+
+    let html = activePillarNote;
+    let totalMatched = 0;
+
     tiersToShow.forEach((tierNum) => {
       const tierInfo = DATA.tiers[tierNum];
       const matches = DATA.policies.filter((p) => {
         if (p.tier !== tierNum) return false;
         if (state.filterCluster !== "all" && p.cluster !== state.filterCluster) return false;
+        if (state.filterPillar !== "all" && !(p.wellbeing || []).includes(state.filterPillar)) return false;
         if (q) {
           const hay = (p.title + " " + p.mechanism + " " + p.evidence + " " + p.tradeoffs + " " + p.sources + " " + p.code).toLowerCase();
           if (!hay.includes(q)) return false;
@@ -307,6 +393,7 @@
       });
 
       if (!matches.length) return;
+      totalMatched += matches.length;
 
       html += `
         <div class="tier-group">
@@ -318,6 +405,13 @@
             ${matches.map((p) => {
               const cl = DATA.clusters[p.cluster];
               const isOn = state.activeIds.has(p.id);
+              const wbMini = (p.wellbeing || [])
+                .map((wid) => {
+                  const w = pillarMap.get(wid);
+                  return w ? `<span class="wb-tag"><span class="legend-dot" style="background:${w.color}"></span>${w.short}</span>` : "";
+                })
+                .join("");
+
               return `
                 <article class="policy-card ${isOn ? "is-enabled" : ""}" data-card="${p.id}">
                   <div>
@@ -330,6 +424,7 @@
                       <span class="policy-impact">${p.impactLabel}</span>
                     </div>
                     <h4>${p.title}</h4>
+                    <div class="wb-tag-row" style="margin-top:8px">${wbMini}</div>
                   </div>
 
                   <p class="policy-desc">${p.mechanism}</p>
@@ -359,11 +454,20 @@
       `;
     });
 
-    if (!html) {
-      html = `<p style="color:var(--text-muted);padding:24px 0;">No policies match your current filter/search.</p>`;
+    if (totalMatched === 0) {
+      html += `<p style="color:var(--text-muted);padding:24px 0;">No policies match your current filter/search.</p>`;
     }
 
     el.catalogRoot.innerHTML = html;
+
+    const clearBtn = document.getElementById("clearPillarBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        state.filterPillar = "all";
+        updateTelemetry();
+        renderCatalog();
+      });
+    }
 
     el.catalogRoot.querySelectorAll("[data-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => togglePolicy(btn.getAttribute("data-toggle")));
@@ -429,7 +533,6 @@
     });
   }
 
-  // Bind UI Controls
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset")));
   });
@@ -472,6 +575,7 @@
   });
 
   // Initial Render
+  renderWellbeingSection();
   renderOverrunsSection();
   syncPresetButtons();
   syncModeButtons();

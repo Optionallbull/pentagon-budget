@@ -19,6 +19,9 @@
   --c-defense: #f59e0b;
   --c-health: #14b8a6;
   --c-housing: #38bdf8;
+  --c-education: #84cc16;
+  --c-energy: #eab308;
+  --c-civic: #fb7185;
   --c-fiscal: #f97316;
   --c-success: #22c55e;
   --c-danger: #f43f5e;
@@ -675,6 +678,116 @@ a:hover {
 .kpi-inline strong {
   font-family: var(--font-mono);
   font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+/* Live 5-Pillar Well-Being Telemetry Strip */
+.wb-telemetry-wrap {
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.wb-telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.wb-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.wb-pill-meter {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wb-pill-meter:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.wb-pill-meter.is-selected {
+  background: var(--bg-hover);
+  border-color: rgba(238, 242, 246, 0.45);
+}
+
+.wb-pill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.wb-pill-head strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+}
+
+.wb-pill-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.wb-pill-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wb-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.pillar-filter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.pillar-filter-banner strong {
   color: var(--text-primary);
 }
 

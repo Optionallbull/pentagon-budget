@@ -74,7 +74,9 @@ class PolicySpace3D {
 
   _initNodes() {
     const { policies, clusters } = this.data;
-    const byCluster = { defense: [], health: [], housing: [], fiscal: [] };
+    const clusterKeys = Object.keys(clusters);
+    const byCluster = {};
+    clusterKeys.forEach((k) => (byCluster[k] = []));
     policies.forEach((p) => byCluster[p.cluster].push(p));
 
     // Arrange each cluster into a natural 3D organic constellation around its center
@@ -89,28 +91,24 @@ class PolicySpace3D {
       const yOff = 1 - (localIdx / Math.max(n - 1, 1)) * 2;
       const radiusAtY = Math.sqrt(Math.max(0, 1 - yOff * yOff));
       const theta = golden * localIdx + idx * 0.35;
-      const spread = 0.62 + (p.tier - 1) * 0.18;
+      const spread = 0.52 + (p.tier - 1) * 0.14;
 
       const psPos = {
         x: cl.center[0] + Math.cos(theta) * radiusAtY * spread,
-        y: cl.center[1] + yOff * 0.62,
+        y: cl.center[1] + yOff * 0.52,
         z: cl.center[2] + Math.sin(theta) * radiusAtY * spread
       };
 
-      // Tier Strata 3D position: 3 crisp horizontal architectural planes
-      const tierY = p.tier === 1 ? 1.15 : p.tier === 2 ? 0.0 : -1.15;
-      const clusterAngleOffset = {
-        defense: -Math.PI * 0.75,
-        health: -Math.PI * 0.25,
-        housing: Math.PI * 0.25,
-        fiscal: Math.PI * 0.75
-      }[p.cluster];
+      // Tier Strata 3D position: 3 crisp horizontal architectural planes across all 7 clusters
+      const tierY = p.tier === 1 ? 1.18 : p.tier === 2 ? 0.0 : -1.18;
+      const clusterIdx = clusterKeys.indexOf(p.cluster);
+      const clusterAngleOffset = (clusterIdx / clusterKeys.length) * Math.PI * 2 - Math.PI;
       const tierSiblings = policies.filter((q) => q.tier === p.tier && q.cluster === p.cluster);
       const tIdx = tierSiblings.indexOf(p);
       const tCount = tierSiblings.length;
-      const arcSpan = 1.15;
+      const arcSpan = (Math.PI * 2) / clusterKeys.length * 0.78;
       const angle = clusterAngleOffset + ((tIdx + 0.5) / Math.max(tCount, 1) - 0.5) * arcSpan;
-      const ringR = 1.35 + (tIdx % 2) * 0.55;
+      const ringR = 1.48 + (tIdx % 2) * 0.56;
 
       const tierPos = {
         x: Math.cos(angle) * ringR,
@@ -120,7 +118,7 @@ class PolicySpace3D {
 
       // Visual node weight based on combined fiscal + GDP leverage
       const leverage = Math.abs(p.annualFiscalB) + p.gdpBoostPct * 95;
-      const baseRadius = 5.5 + Math.min(11, Math.sqrt(Math.max(leverage, 8)) * 0.72);
+      const baseRadius = 4.8 + Math.min(10, Math.sqrt(Math.max(leverage, 8)) * 0.66);
 
       const node = {
         policy: p,
