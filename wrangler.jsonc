@@ -1,0 +1,10 @@
+{
+  "name": "pentagon-budget",
+  "account_id": "77e2f083ee1b8cf26c7f998787200616",
+  "compatibility_date": "2026-10-11",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist"
+  }
+}

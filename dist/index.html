@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Policy Complexity Atlas — Path to a ≤4% Federal Deficit</title>
+  <meta
+    name="description"
+    content="An interactive 3D Policy Space and Federal Budget Atlas analyzing megaproject overruns, preventative healthcare, denser housing, job mobility, and fact-checked pathways to reduce the U.S. deficit from 6.2% to ≤4.0% of GDP."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Telemetry Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Policy Complexity Atlas</span>
+        <span class="brand-sub">FY 2026 U.S. Deficit · 6.2% → ≤4.0% of GDP</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#atlas-stage">3D Policy Space</a>
+        <a href="#overruns">Anatomy of Overruns</a>
+        <a href="#policy-catalog">36-Policy Matrix</a>
+      </nav>
+
+      <div class="deficit-meter" aria-live="polite">
+        <div class="meter-stat">
+          <span class="meter-label">Simulated Deficit</span>
+          <span class="meter-value is-target" id="deficitPctVal">3.10% GDP</span>
+        </div>
+        <div class="meter-bar-wrap">
+          <div class="meter-track">
+            <div class="meter-fill is-target" id="meterFill" style="width: 39%"></div>
+            <div class="meter-target-tick" title="4.0% GDP Target"></div>
+          </div>
+          <div class="meter-scale">
+            <span>0%</span>
+            <span>4.0% Target</span>
+            <span>8%</span>
+          </div>
+        </div>
+        <div class="meter-stat">
+          <span class="meter-label" id="meterStatus">Target met</span>
+          <span class="meter-value" id="deficitDollarVal">$1.03T</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Interactive 3D Product Space & Budget Globe -->
+    <section class="stage-section" id="atlas-stage">
+      <div class="hero-header">
+        <div class="hero-copy">
+          <h1>From Common Sense to System Redesign: Mapping a ≤4% Deficit</h1>
+          <p>
+            According to the Congressional Budget Office (Nov 2026), the FY 2026 federal deficit hit
+            <strong>6.2% of GDP ($1.98T)</strong> and public debt reached <strong>100% of GDP</strong>.
+            Explore 36 fact-checked reforms across defense acquisition, preventative health, denser housing,
+            job mobility, and the tax base—drag to orbit the 3D policy space, click any node to inspect its
+            evidence and trade-offs, and test what it takes to get below 4.0%.
+          </p>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Scenario presets">
+          <button class="btn" data-preset="tier1">Tier 1 · Common Sense</button>
+          <button class="btn is-active" data-preset="balanced4">Path to ≤4.0% Deficit</button>
+          <button class="btn" data-preset="overhaul">Full Prevention &amp; Mobility</button>
+          <button class="btn btn-ghost" data-preset="clear">Reset to 6.2%</button>
+        </div>
+      </div>
+
+      <div class="viewport-shell">
+        <div class="canvas-stage">
+          <canvas id="spaceCanvas" aria-label="Interactive 3D Policy Space and Federal Budget Globe"></canvas>
+
+          <div class="stage-hud-top">
+            <div class="mode-switch" role="tablist" aria-label="3D visualization mode">
+              <button class="mode-btn is-active" data-mode="productspace3D">Product Space 3D</button>
+              <button class="mode-btn" data-mode="globe3D">Budget Globe (1 dot = $10B)</button>
+              <button class="mode-btn" data-mode="tiers3D">Tier Strata 3D</button>
+            </div>
+
+            <div class="zoom-controls" aria-label="Camera controls">
+              <button class="zoom-btn" id="zoomInBtn" title="Zoom in">+</button>
+              <button class="zoom-btn" id="zoomOutBtn" title="Zoom out">−</button>
+              <button class="zoom-btn" id="resetCamBtn" title="Reset orbit">↻</button>
+            </div>
+          </div>
+
+          <div class="stage-hud-bottom">
+            <div class="cluster-legend" role="group" aria-label="Filter by policy domain">
+              <span class="legend-item is-active" data-cluster-filter="all">All Domains</span>
+              <span class="legend-item" data-cluster-filter="defense">
+                <span class="legend-dot" style="background: var(--c-defense)"></span>Defense &amp; Overruns
+              </span>
+              <span class="legend-item" data-cluster-filter="health">
+                <span class="legend-dot" style="background: var(--c-health)"></span>Health &amp; Prevention
+              </span>
+              <span class="legend-item" data-cluster-filter="housing">
+                <span class="legend-dot" style="background: var(--c-housing)"></span>Housing &amp; Mobility
+              </span>
+              <span class="legend-item" data-cluster-filter="fiscal">
+                <span class="legend-dot" style="background: var(--c-fiscal)"></span>Fiscal &amp; Tax Base
+              </span>
+            </div>
+            <div class="stage-hint">Drag to orbit · Click any node to inspect</div>
+          </div>
+
+          <div class="canvas-tooltip" id="canvasTooltip" role="tooltip"></div>
+        </div>
+
+        <aside class="inspector-pane" id="inspectorPane" aria-label="Selected policy details"></aside>
+      </div>
+
+      <div class="scenario-summary">
+        <div id="scenarioText" style="max-width: 72ch"></div>
+        <div class="scenario-kpis">
+          <div class="kpi-inline">
+            <span>Direct Fiscal Impact</span>
+            <strong id="kpiDirect">-$737B/yr</strong>
+          </div>
+          <div class="kpi-inline">
+            <span>10-Yr Pro-Growth GDP Lift</span>
+            <strong id="kpiGdp">+3.70%</strong>
+          </div>
+          <div class="kpi-inline">
+            <span>Active Policies</span>
+            <strong id="kpiCount">26 / 36</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Anatomy of Megaproject Overruns -->
+    <section class="content-section" id="overruns">
+      <div class="section-header">
+        <div class="section-kicker">Section 02 · Megaproject &amp; Acquisition Economics</div>
+        <h2>Why So Many Projects Blow Up, Why Winners Succeed—and Why Not Every Project Can</h2>
+        <p>
+          Drawing on Bent Flyvbjerg's Oxford database of 16,000+ large projects, GAO's 2025–2026 Weapon
+          Systems Assessments, and the NYU Transit Costs Project, overruns are rarely bad luck—they are
+          predictable outputs of bespoke complexity, concurrency, and distorted incentives.
+        </p>
+      </div>
+
+      <div class="stat-strip" id="ironLawStats"></div>
+
+      <h3 class="subsection-title">Six Structural Reasons Projects Overrun</h3>
+      <div class="card-grid-3" id="whyOverrunsGrid"></div>
+
+      <h3 class="subsection-title">Why Successful Projects Actually Deliver (On Time, On Budget, Real Benefits)</h3>
+      <div class="card-grid-3" id="successCasesGrid"></div>
+
+      <h3 class="subsection-title">The Honest Catch: Why Can't Every Project Be Like That?</h3>
+      <div class="limits-grid" id="whyNotEveryGrid"></div>
+    </section>
+
+    <!-- Section 3: Extensive 36-Policy Matrix -->
+    <section class="content-section" id="policy-catalog">
+      <div class="section-header">
+        <div class="section-kicker">Section 03 · Extensive Fact-Checked Policy Catalog</div>
+        <h2>36 Policies Worth Doing—From “Common Sense” to “Just Better Stuff”</h2>
+        <p>
+          Every policy below is grounded in CBO, GAO, CMS, CRFB, Pew, Brookings, CDC, KFF, CSIS, Quincy
+          Institute, AEI, Heritage, or OECD analyses, and includes its real-world trade-offs. Toggle any
+          card to update both the 3D Policy Space and the live ≤4.0% Deficit Meter above.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-group" role="group" aria-label="Filter by reform tier">
+          <button class="btn is-active" data-tier-filter="all">All Tiers (36)</button>
+          <button class="btn" data-tier-filter="1">Tier 1 · Common Sense</button>
+          <button class="btn" data-tier-filter="2">Tier 2 · Structural</button>
+          <button class="btn" data-tier-filter="3">Tier 3 · System Redesigns</button>
+        </div>
+
+        <input
+          type="search"
+          id="policySearch"
+          class="search-input"
+          placeholder="Search policies, sources, or trade-offs…"
+          aria-label="Search policies"
+        />
+      </div>
+
+      <div id="policyCatalogRoot"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>Methodology &amp; Source Attribution:</strong> FY 2026 baseline figures reflect the Congressional
+      Budget Office's November 2026 Monthly Budget Review ($7.4T outlays, $5.4T revenue, $1.98T / 6.2% of GDP
+      deficit, 100% public debt-to-GDP) and February 2026 Outlook. Defense acquisition figures cite GAO-25-107569,
+      GAO-26-108457, GAO-26-109135, GAO-27-108713, SIPRI (Apr 2026), CSIS, Quincy Institute, AEI, and Heritage.
+      Healthcare &amp; prevention figures cite CMS NHE projections ($6.0T / 18.7% of GDP in 2026), CBO (Dec 2026
+      hospital pricing &amp; 2020/2022 single-payer analyses), CRFB, KFF, Health Affairs, CDC, and Manhattan Institute.
+      Housing &amp; mobility estimates cite Hsieh &amp; Moretti (AEA), Pew Charitable Trusts (2024–2025), Brookings /
+      Hamilton Project, Sightline Institute, Lincoln Institute, and NYU Transit Costs Project.
+    </p>
+    <p>
+      <strong>Simulator Accounting Note:</strong> Direct fiscal figures use conservative mid-points of published
+      steady-state annual estimates. Overlapping full-system healthcare overhauls (All-Payer vs. Single-Payer)
+      are automatically de-duplicated. Pro-growth GDP lifts from housing, mobility, and preventative health are
+      conservatively capped at +4.5% cumulative level gain over 10 years, applying a 14% net federal revenue
+      feedback (consistent with CBO's Dec 2026 productivity rules of thumb after wage-indexed entitlements) plus
+      6% steady-state interest relief.
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="space3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
